@@ -1,0 +1,31 @@
+{
+  "name": "mp",
+  "version": "1.0.0",
+  "description": "Micosz's mp- pipeline skills built on top of mattpocock/skills.",
+  "author": {
+    "name": "Micosz"
+  },
+  "skills": [
+    "./skills/mp-code-build_issues_then_make_setup_wizard_then_open_pr",
+    "./skills/mp-code-build_issues_then_open_pr",
+    "./skills/mp-code-build_issues_then_security_check_then_open_pr",
+    "./skills/mp-code-build_whole_spec_in_parallel_then_open_pr",
+    "./skills/mp-code-replace_test_type_assertions_with_shoehorn",
+    "./skills/mp-debug-find_and_fix_bug_then_open_pr",
+    "./skills/mp-decide-interview_then_make_questionnaire_for_decider",
+    "./skills/mp-design-find_architecture_problems_then_write_issues",
+    "./skills/mp-design-interview_then_build_throwaway_prototype",
+    "./skills/mp-issue-sort_incoming_issues_then_break_into_tasks",
+    "./skills/mp-learn-scaffold_course_exercises_problems_and_solutions",
+    "./skills/mp-learn-teach_topic_and_reexplain_when_confused",
+    "./skills/mp-plan-grill_me_until_plan_is_clear",
+    "./skills/mp-plan-interview_then_write_spec_and_issues",
+    "./skills/mp-plan-interview_with_glossary_then_write_spec_and_issues",
+    "./skills/mp-plan-map_multi_session_project_then_write_issues",
+    "./skills/mp-research-topic_then_interview_then_write_spec",
+    "./skills/mp-session-summarize_for_handoff_then_retro",
+    "./skills/mp-setup-add_all_repo_safety_git_guardrails_and_pre_commit",
+    "./skills/mp-setup-add_husky_pre_commit_format_typecheck_test",
+    "./skills/mp-setup-block_dangerous_git_commands_with_hooks"
+  ]
+}

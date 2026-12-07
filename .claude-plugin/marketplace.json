@@ -1,0 +1,14 @@
+{
+  "name": "micosz",
+  "owner": {
+    "name": "Micosz"
+  },
+  "description": "Micosz's Claude Code skills.",
+  "plugins": [
+    {
+      "name": "mp",
+      "source": "./",
+      "description": "mp- pipeline skills that chain mattpocock/skills together."
+    }
+  ]
+}
