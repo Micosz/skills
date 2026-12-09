@@ -1,7 +1,6 @@
 ---
 name: mp-session-summarize_for_handoff_then_retro
-description: Compact this session into a handoff doc, then run a retro on the agent setup.
-disable-model-invocation: true
+description: Compact this session into a handoff doc, then run a retro on the agent setup. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

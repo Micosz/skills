@@ -1,7 +1,6 @@
 ---
 name: mp-issue-sort_incoming_issues_then_break_into_tasks
-description: Triage incoming issues, then break the accepted ones into tickets.
-disable-model-invocation: true
+description: Triage incoming issues, then break the accepted ones into tickets. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

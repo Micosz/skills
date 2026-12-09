@@ -1,7 +1,6 @@
 ---
 name: mp-decide-interview_then_make_questionnaire_for_decider
-description: Grill on a decision, then turn the open question into a questionnaire for whoever decides.
-disable-model-invocation: true
+description: Grill on a decision, then turn the open question into a questionnaire for whoever decides. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

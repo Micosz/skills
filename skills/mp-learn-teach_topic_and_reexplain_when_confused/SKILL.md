@@ -1,7 +1,6 @@
 ---
 name: mp-learn-teach_topic_and_reexplain_when_confused
-description: Teach me a topic over sessions; re-explain with wait-what when I get confused.
-disable-model-invocation: true
+description: Teach me a topic over sessions; re-explain with wait-what when I get confused. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

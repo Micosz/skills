@@ -1,7 +1,6 @@
 ---
 name: mp-plan-map_multi_session_project_then_write_issues
-description: Map a large multi-session project, then break it into issues.
-disable-model-invocation: true
+description: Map a large multi-session project, then break it into issues. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

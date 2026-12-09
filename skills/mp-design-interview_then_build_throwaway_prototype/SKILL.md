@@ -1,7 +1,6 @@
 ---
 name: mp-design-interview_then_build_throwaway_prototype
-description: Grill on a design question, then build a throwaway prototype to answer it.
-disable-model-invocation: true
+description: Grill on a design question, then build a throwaway prototype to answer it. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

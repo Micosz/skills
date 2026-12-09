@@ -1,7 +1,6 @@
 ---
 name: mp-debug-find_and_fix_bug_then_open_pr
-description: Diagnose and fix a bug with a regression test, then write the PR.
-disable-model-invocation: true
+description: Diagnose and fix a bug with a regression test, then write the PR. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

@@ -1,7 +1,6 @@
 ---
 name: mp-plan-interview_with_glossary_then_write_spec_and_issues
-description: Like the plan pipeline, but also updates GLOSSARY.md and ADRs while grilling.
-disable-model-invocation: true
+description: Like the plan pipeline, but also updates GLOSSARY.md and ADRs while grilling. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

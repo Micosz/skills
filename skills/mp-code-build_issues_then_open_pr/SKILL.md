@@ -1,7 +1,6 @@
 ---
 name: mp-code-build_issues_then_open_pr
-description: Implement existing issues/spec (with tdd + code-review), then write the PR.
-disable-model-invocation: true
+description: Implement existing issues/spec (with tdd + code-review), then write the PR. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

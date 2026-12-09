@@ -1,7 +1,6 @@
 ---
 name: mp-plan-grill_me_until_plan_is_clear
-description: Interview me relentlessly about a plan until every branch is resolved (grill-me).
-disable-model-invocation: true
+description: Interview me relentlessly about a plan until every branch is resolved (grill-me). Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

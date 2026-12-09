@@ -1,7 +1,6 @@
 ---
 name: mp-research-topic_then_interview_then_write_spec
-description: Research a topic with citations, grill on the plan, then write a spec.
-disable-model-invocation: true
+description: Research a topic with citations, grill on the plan, then write a spec. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

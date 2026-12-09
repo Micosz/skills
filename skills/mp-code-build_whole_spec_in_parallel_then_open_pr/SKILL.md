@@ -1,7 +1,6 @@
 ---
 name: mp-code-build_whole_spec_in_parallel_then_open_pr
-description: Implement a whole spec with parallel subagents on one branch, then write the PR.
-disable-model-invocation: true
+description: Implement a whole spec with parallel subagents on one branch, then write the PR. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

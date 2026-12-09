@@ -1,7 +1,6 @@
 ---
 name: mp-design-find_architecture_problems_then_write_issues
-description: Scan the codebase for architecture improvements, then turn the chosen one into issues.
-disable-model-invocation: true
+description: Scan the codebase for architecture improvements, then turn the chosen one into issues. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

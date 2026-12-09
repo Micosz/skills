@@ -1,7 +1,6 @@
 ---
 name: mp-plan-interview_then_write_spec_and_issues
-description: Plan a new feature: grill, write a spec, then break it into issues.
-disable-model-invocation: true
+description: Plan a new feature: grill, write a spec, then break it into issues. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 

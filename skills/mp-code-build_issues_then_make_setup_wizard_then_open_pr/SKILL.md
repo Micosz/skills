@@ -1,7 +1,6 @@
 ---
 name: mp-code-build_issues_then_make_setup_wizard_then_open_pr
-description: Implement issues, generate a bash wizard for the manual steps, then write the PR.
-disable-model-invocation: true
+description: Implement issues, generate a bash wizard for the manual steps, then write the PR. Use only when the user types this command.
 ---
 ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
 
