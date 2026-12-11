@@ -4,6 +4,13 @@ description: Set up Husky + lint-staged pre-commit hooks for Prettier, typecheck
 ---
 <!-- Adapted from mattpocock/skills (MIT, see LICENSE-mattpocock): setup-pre-commit -->
 
+## ภาษา
+- คุยกับผู้ใช้เป็นภาษาไทยเสมอ: คำถาม คำตอบ สรุป และการขออนุญาต
+- งานที่เขียนให้ผู้ใช้อ่านเป็นภาษาไทย: spec, issue, ticket, คำอธิบาย PR, รายงาน, เอกสาร, แบบสอบถาม, บทเรียน
+- ชื่อในโค้ด ชื่อไฟล์ ชื่อ branch คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
+- ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
+- ถ้าไฟล์ใน steps/ หรือ skill ที่เรียกใช้เขียนเป็นภาษาอังกฤษ ให้ทำตามเนื้อหา แต่สื่อสารกับผู้ใช้เป็นภาษาไทย
+
 # Setup Pre-Commit Hooks
 
 ## What This Sets Up
