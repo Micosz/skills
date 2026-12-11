@@ -2,14 +2,14 @@
 name: mp-research-topic_then_interview_then_write_spec
 description: Research a topic with citations, grill on the plan, then write a spec. Use only when the user types this command.
 ---
-ตัวรวม (pipeline) ของชุด skill จาก mattpocock/skills ทำตามลำดับนี้ทีละขั้น:
+<!-- Bundles grill-me, to-spec from mattpocock/skills (MIT, see LICENSE-mattpocock) -->
+ตัวรวม (pipeline) ทำตามลำดับนี้ทีละขั้น:
 
-1. research
-2. grill-me
-3. to-spec
+1. **research**: เรียก skill `mattpocock-skills:research` (ถ้าไม่เจอ ให้บอกผู้ใช้ติดตั้ง plugin mattpocock-skills)
+2. **grill-me**: อ่านไฟล์ [steps/grill-me/SKILL.md](steps/grill-me/SKILL.md) (ที่อยู่เต็ม `${CLAUDE_SKILL_DIR}/steps/grill-me/SKILL.md`) แล้วทำตามทั้งหมด ไฟล์อื่นที่มันอ้างถึงอยู่ในโฟลเดอร์เดียวกัน
+3. **to-spec**: อ่านไฟล์ [steps/to-spec/SKILL.md](steps/to-spec/SKILL.md) (ที่อยู่เต็ม `${CLAUDE_SKILL_DIR}/steps/to-spec/SKILL.md`) แล้วทำตามทั้งหมด ไฟล์อื่นที่มันอ้างถึงอยู่ในโฟลเดอร์เดียวกัน
 
 กฎ:
-- เรียกแต่ละ skill ตามชื่อ (ถ้าติดตั้งแบบ plugin ชื่อจะเป็น mattpocock-skills:<ชื่อ>)
 - จบแต่ละขั้นให้สรุปผลสั้นๆ แล้วถามผู้ใช้ก่อนไปขั้นถัดไป
-- ถ้าหา skill ที่ต้องใช้ไม่เจอ ให้หยุดและบอกผู้ใช้ว่ายังไม่ได้ติดตั้ง mattpocock/skills
-- ส่งต่อข้อความที่ผู้ใช้พิมพ์ตามหลังคำสั่ง ($ARGUMENTS) ให้ขั้นแรก
+- ขั้นที่ให้อ่านไฟล์ ห้ามพยายามเรียก skill ชื่อนั้นแทน ให้อ่านไฟล์ในโฟลเดอร์นี้เท่านั้น
+- ส่งข้อความที่ผู้ใช้พิมพ์ตามหลังคำสั่ง ($ARGUMENTS) ให้ขั้นแรก

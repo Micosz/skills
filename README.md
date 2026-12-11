@@ -6,6 +6,8 @@
 
 ## ต้องมีก่อน
 
+skill ของ Matt ที่ตั้งให้คนสั่งเอง (เช่น grill-me, to-spec, to-tickets) Claude เรียกต่อเองไม่ได้ จึงคัดลอกเนื้อหามาไว้ใน `steps/` ของแต่ละคำสั่ง (MIT ดู `LICENSE-mattpocock`) ถ้า Matt อัปเดต ต้องดึงมาใส่ใหม่เอง ส่วน skill ที่ Claude เรียกได้ (tdd, pr, code-review, prototype, research, diagnosing-bugs, wizard, grilling) ยังต้องติดตั้ง plugin ของเขา:
+
 ```bash
 claude plugin marketplace add mattpocock/skills
 claude plugin install mattpocock-skills@mattpocock
