@@ -15,7 +15,6 @@
     "./skills/mp-decide-interview_then_make_questionnaire_for_decider",
     "./skills/mp-design-find_architecture_problems_then_write_issues",
     "./skills/mp-design-interview_then_build_throwaway_prototype",
-    "./skills/mp-docs-build_thai_word_report_with_invisible_word_breaks",
     "./skills/mp-issue-sort_incoming_issues_then_break_into_tasks",
     "./skills/mp-learn-scaffold_course_exercises_problems_and_solutions",
     "./skills/mp-learn-teach_topic_and_reexplain_when_confused",
@@ -27,6 +26,7 @@
     "./skills/mp-session-summarize_for_handoff_then_retro",
     "./skills/mp-setup-add_all_repo_safety_git_guardrails_and_pre_commit",
     "./skills/mp-setup-add_husky_pre_commit_format_typecheck_test",
-    "./skills/mp-setup-block_dangerous_git_commands_with_hooks"
+    "./skills/mp-setup-block_dangerous_git_commands_with_hooks",
+    "./skills/my-reportbuilt"
   ]
 }

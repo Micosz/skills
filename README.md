@@ -2,7 +2,7 @@
 
 คำสั่ง `mp-` สำหรับ Claude Code ที่ต่อ skill จาก [mattpocock/skills](https://github.com/mattpocock/skills) เป็น pipeline
 
-ชื่อใช้รูปแบบ `mp-[หมวด]-[สิ่งที่ทำ_คั่นด้วยขีดล่าง]` ทุกตัวมีไว้ให้พิมพ์สั่งเอง และถามก่อนไปขั้นถัดไป
+คำสั่ง `my-` คือของที่เราทำเอง ส่วน `mp-` คือตัวที่ต่อจาก skill ของ Matt Pocock ซึ่งใช้รูปแบบ `mp-[หมวด]-[สิ่งที่ทำ_คั่นด้วยขีดล่าง]` ทุกตัวมีไว้ให้พิมพ์สั่งเอง และถามก่อนไปขั้นถัดไป
 
 ## ต้องมีก่อน
 
@@ -49,4 +49,4 @@ claude plugin install mp@micosz
 | `mp-setup-add_all_repo_safety_git_guardrails_and_pre_commit` | Set up git guardrail hooks for Claude, then Husky pre-commit checks. |
 | `mp-setup-add_husky_pre_commit_format_typecheck_test` | Set up Husky + lint-staged pre-commit hooks for Prettier, typecheck and tests (setup-pre-commit). |
 | `mp-setup-block_dangerous_git_commands_with_hooks` | Add Claude Code hooks that block git push, reset --hard, clean, branch -D and similar (git-guardrails-claude-code). |
-| `mp-docs-build_thai_word_report_with_invisible_word_breaks` | สร้างรายงาน Word ภาษาไทย (หนึ่งคอลัมน์หรือบทความสองคอลัมน์) พร้อมตัวคั่นคำล่องหน U+200B ที่ตรวจแล้ว ต้องมี Python (python-docx, lxml) และ Node |
+| `my-reportbuilt` | สร้างรายงาน Word ภาษาไทย (หนึ่งคอลัมน์หรือบทความสองคอลัมน์) พร้อมตัวคั่นคำล่องหน U+200B ที่ตรวจแล้ว ต้องมี Python (python-docx, lxml) และ Node |

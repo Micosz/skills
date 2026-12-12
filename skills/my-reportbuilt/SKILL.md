@@ -1,5 +1,5 @@
 ---
-name: mp-docs-build_thai_word_report_with_invisible_word_breaks
+name: my-reportbuilt
 description: สร้างหรือจัดรูปแบบรายงาน Word ภาษาไทยที่แก้ไขได้ มีตัวคั่นคำล่องหน U+200B ตรวจสอบแล้ว แบบรายงานหนึ่งคอลัมน์ (CS301) หรือบทความสองคอลัมน์ (CS374) Use only when the user types this command.
 ---
 
@@ -16,7 +16,7 @@ description: สร้างหรือจัดรูปแบบรายง�
 
 # Word Report
 
-Create the requested Word file from the user's topic, notes or attachment. The user only needs to say, for example, **“/mp-docs-build_thai_word_report_with_invisible_word_breaks ทำเอกสารเรื่องการค้นหาห้องเรียนให้หน่อย”**. Choose the layout from the wording. Keep the title and sections relevant to the current work. Accept any explicit layout override.
+Create the requested Word file from the user's topic, notes or attachment. The user only needs to say, for example, **“/my-reportbuilt ทำเอกสารเรื่องการค้นหาห้องเรียนให้หน่อย”**. Choose the layout from the wording. Keep the title and sections relevant to the current work. Accept any explicit layout override.
 
 ## The invisible character
 
