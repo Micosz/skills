@@ -41,6 +41,15 @@
         "repo": "google/elephant-goldfish-model"
       },
       "description": "Elephant-Goldfish Model (needed by wa-egm-)."
+    },
+    {
+      "name": "hallmark",
+      "source": {
+        "source": "github",
+        "repo": "Nutlope/hallmark",
+        "path": "skills"
+      },
+      "description": "Hallmark (needed by wa-hm-)."
     }
   ]
 }

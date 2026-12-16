@@ -1,7 +1,7 @@
 {
   "name": "wa",
   "version": "1.0.0",
-  "description": "Micosz's wa- skills: own skills plus pipelines and shortcuts for Matt Pocock, Ponytail, Unslop, EGM and Claude Code Setup.",
+  "description": "Micosz's wa- skills: own skills plus pipelines and shortcuts for Matt Pocock, Ponytail, Unslop, Hallmark, Hairline, EGM and Claude Code Setup.",
   "author": {
     "name": "Micosz"
   },
@@ -16,6 +16,11 @@
     "./skills/wa-egm-design-start",
     "./skills/wa-egm-docs-drift-check",
     "./skills/wa-egm-docs-readme-bootstrap",
+    "./skills/wa-hl-design-adopt",
+    "./skills/wa-hl-design-create",
+    "./skills/wa-hm-design-audit",
+    "./skills/wa-hm-design-build",
+    "./skills/wa-hm-design-redesign",
     "./skills/wa-mp-code-build-pr",
     "./skills/wa-mp-code-parallel-pr",
     "./skills/wa-mp-code-secure-pr",
@@ -37,6 +42,8 @@
     "./skills/wa-mp-setup-all-safety",
     "./skills/wa-mp-setup-git-guard",
     "./skills/wa-mp-setup-pre-commit",
+    "./skills/wa-my-design-fix-page",
+    "./skills/wa-my-design-new-page",
     "./skills/wa-my-docs-thai-report",
     "./skills/wa-my-help-find-skill",
     "./skills/wa-pt-code-smallest-change",
