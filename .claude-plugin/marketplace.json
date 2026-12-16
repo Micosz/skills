@@ -24,7 +24,7 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail"
       },
-      "description": "Ponytail (needed by ponytail modes)."
+      "description": "Ponytail (standalone, use its own /ponytail:... commands)."
     },
     {
       "name": "unslop",

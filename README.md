@@ -7,38 +7,37 @@ skill ของ Micosz สำหรับ Claude Code ทุกคำสั่�
 
 ## ติดตั้ง
 
-```bash
-claude plugin marketplace add Micosz/skills
-claude plugin install wa@micosz
-```
-
-คำสั่งที่ใช้ skill ของคนอื่น ต้องติดตั้ง plugin ต้นทางด้วย:
+เครื่องใหม่ต้องมี Claude Code CLI และ `gh` ที่ล็อกอิน GitHub แล้ว (repo นี้เป็น private) จากนั้น:
 
 ```bash
-claude plugin install mattpocock-skills@micosz   # โหมดของ matt
-claude plugin install ponytail@micosz            # โหมดของ ponytail
-claude plugin install unslop@micosz              # โหมดของ unslop
-claude plugin install egm@micosz                 # โหมดของ egm
-claude plugin marketplace add Nutlope/hallmark && claude plugin install hallmark@hallmark   # โหมดของ hallmark
-claude plugin install claude-code-setup@anthropic-plugin-directory   # โหมดของ claude
+gh repo clone Micosz/skills
+cd skills && ./install.sh
 ```
 
-skill ของ Matt ที่ตั้งให้คนสั่งเอง (grill-me, to-spec, to-tickets ฯลฯ) Claude เรียกต่อเองไม่ได้ จึงคัดลอกเนื้อหามาไว้ใน `steps/` ของโหมดของ matt (MIT ดู `LICENSE-mattpocock`) Hairline ไม่มี plugin จึงคัดลอก skill มาไว้ในโหมดของ hairline (MIT ดู `LICENSE-hairline`) ส่วนของ ponytail, unslop, hallmark, egm, claude เป็นทางลัดไปยัง plugin ต้นทาง ไม่ได้คัดลอกไฟล์มา
+หรือบอก Claude Code ในเครื่องนั้นว่า "clone Micosz/skills แล้วรัน install.sh ให้หน่อย"
 
-มีคำสั่ง 10 ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำ แล้วมันจะเลือกโหมดให้เอง เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`
+`install.sh` จะติดตั้ง plugin ต้นทาง (Matt Pocock, Ponytail, Unslop, EGM, Hallmark, Claude Code Setup) และคัดลอกคำสั่ง `wa-` ไปไว้ที่ `~/.claude/skills` รันซ้ำได้ ใช้ตอนอัปเดตด้วย
+
+**แก้ skill แล้ว:** แก้ไฟล์ `MODE.md` ในโหมดที่ต้องการ แล้วรัน `python3 tools/build.py` เพื่อสร้างตารางโหมด รายการคำสั่ง และ README ใหม่ แล้วรัน `./install.sh`
+
+skill ของ Matt ที่ตั้งให้คนสั่งเอง (grill-me, to-spec, to-tickets ฯลฯ) Claude เรียกต่อเองไม่ได้ จึงคัดลอกเนื้อหามาไว้ใน `steps/` ของโหมดของ matt (MIT ดู `LICENSE-mattpocock`) Hairline ไม่มี plugin จึงคัดลอก skill มาไว้ในโหมดของ hairline (MIT ดู `LICENSE-hairline`) ส่วนของ unslop, hallmark, egm, claude เป็นทางลัดไปยัง plugin ต้นทาง ไม่ได้คัดลอกไฟล์มา
+
+<!-- commands -->
+
+มีคำสั่ง 9 ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำ แล้วมันจะเลือกโหมดให้เอง เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`
 
 - **แค่อยากคุยให้เรื่องชัด:** `/wa-interview`
 - **อยากให้วางแผนครบจนได้ spec และ issue:** `/wa-plan`
+- **Ponytail แยกไว้ต่างหาก ไม่อยู่ใน wa-:** มันเปิดตัวเองทุก session ใช้คำสั่งของมันตรงๆ เช่น `/ponytail:ponytail-review`
 
 | คำสั่ง | ใช้ตอน |
 |---|---|
-| `/wa-help` | **ช่วยเหลือ:** หาคำสั่งที่เหมาะกับงาน และดูข้อมูลของ Ponytail |
+| `/wa-help` | **ช่วยเหลือ:** ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วจะแนะนำคำสั่งและโหมดที่ตรงให้ |
 | `/wa-interview` | **คุยอย่างเดียว:** ให้ Claude ซักถามเราจนเรื่องชัด ไม่เขียน spec ไม่สร้าง issue ไม่แก้โค้ด |
 | `/wa-plan` | **วางแผนครบสาย:** ซักถาม แล้วเขียน spec แตกเป็น issue, ค้นคว้าก่อนวางแผน, ทำต้นแบบลองไอเดีย, คัดแยก issue |
 | `/wa-arch` | **ออกแบบโครงสร้างระบบ:** เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) และหาจุดที่โครงสร้างโค้ดควรปรับ |
 | `/wa-ui` | **หน้าตาเว็บและภาพประกอบ:** สร้าง แก้ รื้อ หรือให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline) |
-| `/wa-code` | **เขียนโค้ดและแก้บั๊ก:** เขียนโค้ดตาม issue หรือ spec จนเป็น PR, แก้บั๊ก, โหมดเขียนโค้ดให้น้อยที่สุด (Ponytail) |
-| `/wa-review` | **รีวิวโค้ด:** รีวิวโค้ดที่เพิ่งแก้ ตรวจทั้งโปรเจกต์ หรือลิสต์จุดที่ทำแบบลัดไว้ |
+| `/wa-code` | **เขียนโค้ดและแก้บั๊ก:** เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก |
 | `/wa-docs` | **เอกสาร:** รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน |
 | `/wa-learn` | **เรียนรู้:** ให้ Claude สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด |
 | `/wa-setup` | **ตั้งค่าโปรเจกต์:** ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำ automation |
@@ -87,8 +86,6 @@ skill ของ Matt ที่ตั้งให้คนสั่งเอง (
 | โหมด | ของ | ทำอะไร |
 |---|---|---|
 | `find-which-skill-to-use-my` | ของเรา | ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วมันจะแนะนำคำสั่ง wa- ที่ตรงที่สุดให้ |
-| `show-commands-ponytail` | Ponytail | ดูสรุปวิธีใช้ Ponytail ว่ามีระดับ (lite, full, ultra) และคำสั่งอะไรบ้าง |
-| `show-token-savings-ponytail` | Ponytail | ดูผลทดสอบว่า Ponytail ช่วยลดโค้ด ลดค่าใช้จ่าย (token = หน่วยนับข้อความที่ AI อ่านและเขียน ยิ่งมากยิ่งแพง) และเร็วขึ้นแค่ไหน |
 
 ### /wa-interview = คุยอย่างเดียว
 
@@ -140,17 +137,7 @@ skill ของ Matt ที่ตั้งให้คนสั่งเอง (
 | `issues-to-pr-secure-check-matt` | Matt Pocock | เขียนโค้ดตาม issue → ตรวจช่องโหว่ความปลอดภัย (security review) → เขียน PR |
 | `issues-to-pr-with-setup-guide-matt` | Matt Pocock | เขียนโค้ดตาม issue → ทำสคริปต์ถามตอบ (wizard) พาเราทำขั้นตอนที่คนต้องทำเอง เช่นใส่ API key → เขียน PR |
 | `spec-to-pr-parallel-matt` | Matt Pocock | ทำทั้ง spec ทีเดียว โดยแบ่งงานให้ AI ผู้ช่วยหลายตัว (subagent) ทำพร้อมกันบน branch เดียว แล้วเขียน PR |
-| `task-to-reviewed-pr-ponytail` | Ponytail | รับงานหนึ่งชิ้น → สร้าง branch → เขียนโค้ดและเทสต์ → เปิด PR บน GitHub → รีวิวและแก้วนซ้ำจนสะอาด (สูงสุด 10 รอบ) |
 | `ts-tests-to-shoehorn-matt` | Matt Pocock | เฉพาะ TypeScript: เปลี่ยนไฟล์เทสต์ที่ใช้ `as` บังคับชนิดข้อมูล (type assertion) ไปใช้ไลบรารี shoehorn ซึ่งปลอดภัยกว่า |
-| `write-least-code-ponytail` | Ponytail | โหมดเขียนโค้ดให้น้อยที่สุดที่ยังแก้ปัญหาได้ครบ แต่ยังเก็บการตรวจข้อมูล การจัดการ error และความปลอดภัยไว้ ช่วยประหยัด token |
-
-### /wa-review = รีวิวโค้ด
-
-| โหมด | ของ | ทำอะไร |
-|---|---|---|
-| `list-shortcuts-ponytail` | Ponytail | ลิสต์ทุกจุดที่ Ponytail ทำแบบลัดไว้ก่อน (comment ที่ขึ้นต้นด้วย shortcut:) เป็นรายการหนี้ทางเทคนิคที่ต้องกลับมาทำ ไม่แก้ไฟล์ |
-| `my-changes-ponytail` | Ponytail | รีวิวโค้ดที่เพิ่งแก้: ถูกไหม ปลอดภัยไหม รับคนใช้เยอะไหวไหม มีเทสต์ไหม เร็วพอไหม และมีบรรทัดที่ไม่จำเป็นไหม |
-| `whole-repo-ponytail` | Ponytail | ตรวจทั้งโปรเจกต์: บั๊ก ช่องโหว่ จุดที่พังเมื่อคนใช้เยอะ โค้ดเสี่ยงที่ไม่มีเทสต์ จุดที่ช้า และโค้ดที่ลบทิ้งได้ ได้รายงานอย่างเดียว |
 
 ### /wa-docs = เอกสาร
 
