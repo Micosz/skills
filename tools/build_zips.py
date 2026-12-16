@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Pack each wa- command as a ZIP for upload to claude.ai (Customize > Skills > Upload a skill).
 claude.ai rules: the ZIP holds the skill folder at its top level, the folder name equals `name`,
-and the description is at most 200 characters. Run from the repo root: python3 tools/build_zips.py"""
+the description is at most 200 characters, and the ZIP holds exactly one SKILL.md,
+so the bundled Matt steps (steps/<name>/SKILL.md) are packed as steps/<name>/STEP.md. Run from the repo root: python3 tools/build_zips.py"""
 import os, re, shutil, zipfile
 
 NOTE = """
@@ -25,6 +26,17 @@ for name in sorted(os.listdir("skills")):
             dirs[:] = [d for d in dirs if d != "__pycache__"]
             for f in files:
                 p = os.path.join(root, f); arc = os.path.relpath(p, "skills")
-                if arc == f"{name}/SKILL.md": z.writestr(arc, text)
-                else: z.write(p, arc)
+                if arc == f"{name}/SKILL.md":
+                    z.writestr(arc, text); continue
+                in_steps = "/steps/" in arc
+                if in_steps and f == "SKILL.md":
+                    arc = arc[: -len("SKILL.md")] + "STEP.md"
+                if f.endswith(".md"):
+                    body = open(p).read()
+                    body = re.sub(r"(steps/[\w-]+)/SKILL\.md", r"\1/STEP.md", body)
+                    if in_steps:
+                        body = body.replace("(./SKILL.md)", "(./STEP.md)")
+                    z.writestr(arc, body)
+                else:
+                    z.write(p, arc)
     print(f"{name}.zip  description {len(desc)} chars")
