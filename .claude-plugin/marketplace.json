@@ -6,9 +6,41 @@
   "description": "Micosz's Claude Code skills.",
   "plugins": [
     {
-      "name": "mp",
+      "name": "wa",
       "source": "./",
-      "description": "mp- pipeline skills that chain mattpocock/skills together."
+      "description": "Micosz's wa- skills."
+    },
+    {
+      "name": "mattpocock-skills",
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      },
+      "description": "Matt Pocock's skills (needed by wa-mp-)."
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      },
+      "description": "Ponytail (needed by wa-pt-)."
+    },
+    {
+      "name": "unslop",
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      },
+      "description": "Unslop (needed by wa-un-)."
+    },
+    {
+      "name": "egm",
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
+      },
+      "description": "Elephant-Goldfish Model (needed by wa-egm-)."
     }
   ]
 }
