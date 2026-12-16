@@ -1,5 +1,5 @@
 ---
-name: wa-design-line-art-from-svg-hairline
+name: wa-ui-line-art-from-svg-hairline
 description: แปลงไฟล์รูปเวกเตอร์ (SVG) ที่มีอยู่ เช่นโลโก้หรือไอคอน ให้เป็นภาพลายเส้นแบบ Hairline ที่ขยับตามเมาส์ Use only when the user types this command.
 ---
 
@@ -21,7 +21,7 @@ The person has a drawing and wants it alive, as a Hairline figure. This skill re
 
 ## What to do
 
-Invoke `/wa-design-line-art-from-idea-hairline` with the file's path and, after it, whatever the person said about the gesture, in their words. Its step 0 reads the drawing and fixes the object and its parts; its concepts then keep them and differ in the gesture, or, when the gesture was given, in the form and the read-out. Everything after that, the build, the check and the hand-over, is that skill's.
+Invoke `/wa-ui-line-art-from-idea-hairline` with the file's path and, after it, whatever the person said about the gesture, in their words. Its step 0 reads the drawing and fixes the object and its parts; its concepts then keep them and differ in the gesture, or, when the gesture was given, in the form and the read-out. Everything after that, the build, the check and the hand-over, is that skill's.
 
 ## What to say
 

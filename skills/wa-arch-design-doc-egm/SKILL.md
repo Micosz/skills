@@ -1,6 +1,6 @@
 ---
-name: wa-design-system-doc-start-egm
-description: เริ่มหรือทำต่อกระบวนการ EGM ของ Google: เขียนเอกสารออกแบบระบบก่อนเขียนโค้ด แล้วให้ AI ตัวใหม่ที่ไม่รู้บริบทมาช่วยรีวิว (EGM = Elephant-Goldfish Model ช้าง = ตัวที่รู้เรื่องเยอะ ปลาทอง = ตัวที่ไม่รู้อะไรเลย) Use only when the user types this command.
+name: wa-arch-design-doc-egm
+description: ออกแบบระบบแบบ EGM ของ Google ครบทั้งสาย: ระดมไอเดีย → เขียนเอกสารออกแบบ (design doc) → ให้ AI ตัวใหม่ที่ไม่รู้บริบทรีวิว → แก้ตาม ถ้าเคยเริ่มไว้แล้วจะทำต่อจากขั้นที่ค้าง (EGM = Elephant-Goldfish Model ช้าง = ตัวที่รู้เรื่องเยอะ ปลาทอง = ตัวที่ไม่รู้อะไรเลย) Use only when the user types this command.
 ---
 
 ## ภาษา

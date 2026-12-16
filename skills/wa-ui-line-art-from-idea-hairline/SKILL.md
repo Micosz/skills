@@ -1,5 +1,5 @@
 ---
-name: wa-design-line-art-from-idea-hairline
+name: wa-ui-line-art-from-idea-hairline
 description: วาดภาพประกอบลายเส้นมุมมองสามมิติเอียง (isometric) ที่ขยับตามเมาส์ จากไอเดียของเรา ได้เป็นไฟล์ HTML ไฟล์เดียว เหมาะทำภาพใหญ่หน้าแรกเว็บ (hero) Use only when the user types this command.
 argument-hint: "[idea | file.svg]"
 ---

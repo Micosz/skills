@@ -1,5 +1,5 @@
 ---
-name: wa-design-new-webpage-full-flow-my
+name: wa-ui-new-page-full-flow-my
 description: สายออกแบบหน้าเว็บใหม่ครบในคำสั่งเดียว: Hallmark สร้างหน้า → ถามว่าเอาภาพ Hairline ไหม → Hallmark ตรวจซ้ำ Use only when the user types this command.
 ---
 
@@ -11,7 +11,7 @@ description: สายออกแบบหน้าเว็บใหม่ค�
 
 ## ทำอะไร ตามลำดับ
 1. **สร้างหน้า:** เรียก skill `hallmark:hallmark` ด้วยสิ่งที่ผู้ใช้อยากได้
-2. **ภาพประกอบ (ถามก่อน):** ถามว่าอยากได้ภาพ Hairline ไว้ตรงไหน (เช่น hero) ถ้าเอา ให้เรียก skill `wa-design-line-art-from-idea-hairline` โดยบอกให้ใช้สีและฟอนต์ที่ Hallmark เลือกไว้ แล้ววางไฟล์ภาพลงในหน้า
+2. **ภาพประกอบ (ถามก่อน):** ถามว่าอยากได้ภาพ Hairline ไว้ตรงไหน (เช่น hero) ถ้าเอา ให้เรียก skill `wa-ui-line-art-from-idea-hairline` โดยบอกให้ใช้สีและฟอนต์ที่ Hallmark เลือกไว้ แล้ววางไฟล์ภาพลงในหน้า
 3. **ตรวจ:** เรียก `hallmark:hallmark` ด้วย `audit <path ของหน้า>` แล้วแก้เฉพาะจุดที่ไม่ผ่าน
 กฎ:
 - จบแต่ละขั้นให้สรุปสั้นๆ แล้วถามผู้ใช้ก่อนไปขั้นถัดไป ขั้นที่บอกว่าถามก่อน ถ้าผู้ใช้ไม่เอาให้ข้าม

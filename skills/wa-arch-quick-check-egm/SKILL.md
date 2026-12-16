@@ -1,6 +1,6 @@
 ---
-name: wa-design-system-doc-4-fix-egm
-description: EGM ขั้นที่ 4: รวมข้อติจากผู้รีวิวขั้นที่ 3 แล้วแก้เอกสารออกแบบตาม Use only when the user types this command.
+name: wa-arch-quick-check-egm
+description: EGM แบบย่อ 5 ขั้น สำหรับงานเล็ก เช่นแก้ spec นิดหน่อย refactor (จัดโค้ดใหม่โดยไม่เปลี่ยนการทำงาน) หรือแก้บั๊ก Use only when the user types this command.
 ---
 
 ## ภาษา
@@ -10,10 +10,10 @@ description: EGM ขั้นที่ 4: รวมข้อติจากผ�
 - ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
 
 ## ทำอะไร
-skill `egm:egm-resolve` ถูกตั้งให้คนสั่งเอง Claude เรียกผ่านชื่อไม่ได้ ให้ทำแบบนี้แทน:
+skill `egm:egm-lite` ถูกตั้งให้คนสั่งเอง Claude เรียกผ่านชื่อไม่ได้ ให้ทำแบบนี้แทน:
 1. หาโฟลเดอร์ version ใหม่สุดใน `~/.claude/plugins/cache/egm/egm/` (เรียกว่า PLUGIN_ROOT)
-2. อ่าน `PLUGIN_ROOT/skills/egm-resolve/SKILL.md` แล้วทำตามทั้งหมด
-3. ในไฟล์นั้น ให้แทน `${CLAUDE_PLUGIN_ROOT}` ด้วย PLUGIN_ROOT และ `${CLAUDE_SKILL_DIR}` ด้วย `PLUGIN_ROOT/skills/egm-resolve` ไฟล์อื่นที่อ้างถึงอยู่ใต้ PLUGIN_ROOT
+2. อ่าน `PLUGIN_ROOT/skills/egm-lite/SKILL.md` แล้วทำตามทั้งหมด
+3. ในไฟล์นั้น ให้แทน `${CLAUDE_PLUGIN_ROOT}` ด้วย PLUGIN_ROOT และ `${CLAUDE_SKILL_DIR}` ด้วย `PLUGIN_ROOT/skills/egm-lite` ไฟล์อื่นที่อ้างถึงอยู่ใต้ PLUGIN_ROOT
 4. ถ้าไม่เจอโฟลเดอร์ ให้บอกผู้ใช้ติดตั้ง: `claude plugin install egm@egm`
 
 ส่งข้อความที่ผู้ใช้พิมพ์ตามหลังคำสั่ง ($ARGUMENTS) ต่อให้ skill นั้น

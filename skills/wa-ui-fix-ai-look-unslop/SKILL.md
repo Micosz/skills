@@ -1,5 +1,5 @@
 ---
-name: wa-design-fix-ai-looking-webpage-unslop
+name: wa-ui-fix-ai-look-unslop
 description: แก้หน้าเว็บเดิมที่ดูเหมือน AI ทำ (เช่นไล่สีม่วง เงาเรือง emoji เต็มไปหมด) ให้มีเอกลักษณ์ โดยไม่ต้องรื้อทั้งหน้า Use only when the user types this command.
 ---
 

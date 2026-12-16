@@ -1,6 +1,6 @@
 ---
-name: wa-design-new-webpage-hallmark
-description: สร้างหน้าเว็บใหม่ให้ดูเหมือนนักออกแบบทำ ไม่ใช่หน้าตาจืดๆ แบบที่ AI ชอบทำ (ใช้กับหน้าใหม่เท่านั้น) Use only when the user types this command.
+name: wa-ui-score-page-hallmark
+description: ให้คะแนนหน้าเว็บเดิมว่าดูเหมือน AI ทำตรงไหนบ้าง ได้รายงานอย่างเดียว ไม่แก้ไฟล์ Use only when the user types this command.
 ---
 
 ## ภาษา
@@ -10,6 +10,6 @@ description: สร้างหน้าเว็บใหม่ให้ดู�
 - ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
 
 ## ทำอะไร
-เรียก skill `hallmark:hallmark` โดยส่งสิ่งที่ผู้ใช้อยากสร้าง ($ARGUMENTS) เป็น prompt
-ใช้กับงานใหม่เท่านั้น ถ้าเป็นหน้าที่มีอยู่แล้ว ให้แนะนำ `/wa-design-rebuild-webpage-hallmark` หรือ `/wa-design-fix-ai-looking-webpage-unslop` แทน
+เรียก skill `hallmark:hallmark` ด้วย argument `audit <path>` โดย path มาจาก $ARGUMENTS ถ้าผู้ใช้ไม่ได้ให้ path ให้ถามก่อน
+สรุปผลเป็นภาษาไทย เรียงจากเรื่องที่ควรแก้ก่อน
 ถ้าไม่เจอ skill นี้ ให้บอกผู้ใช้ติดตั้ง: `claude plugin marketplace add Nutlope/hallmark` แล้ว `claude plugin install hallmark@hallmark`

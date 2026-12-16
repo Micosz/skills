@@ -1,6 +1,6 @@
 ---
-name: wa-design-rebuild-webpage-hallmark
-description: รื้อโครงหน้าเว็บเดิมแล้วออกแบบใหม่ทั้งหน้า แต่เก็บเนื้อหาและแบรนด์ไว้เหมือนเดิม Use only when the user types this command.
+name: wa-ui-new-page-hallmark
+description: สร้างหน้าเว็บใหม่ให้ดูเหมือนนักออกแบบทำ ไม่ใช่หน้าตาจืดๆ แบบที่ AI ชอบทำ (ใช้กับหน้าใหม่เท่านั้น) Use only when the user types this command.
 ---
 
 ## ภาษา
@@ -10,5 +10,6 @@ description: รื้อโครงหน้าเว็บเดิมแล�
 - ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
 
 ## ทำอะไร
-เรียก skill `hallmark:hallmark` ด้วย argument `redesign <path>` โดย path มาจาก $ARGUMENTS ถ้าผู้ใช้ไม่ได้ให้ path ให้ถามก่อน
+เรียก skill `hallmark:hallmark` โดยส่งสิ่งที่ผู้ใช้อยากสร้าง ($ARGUMENTS) เป็น prompt
+ใช้กับงานใหม่เท่านั้น ถ้าเป็นหน้าที่มีอยู่แล้ว ให้แนะนำ `/wa-ui-rebuild-page-hallmark` หรือ `/wa-ui-fix-ai-look-unslop` แทน
 ถ้าไม่เจอ skill นี้ ให้บอกผู้ใช้ติดตั้ง: `claude plugin marketplace add Nutlope/hallmark` แล้ว `claude plugin install hallmark@hallmark`

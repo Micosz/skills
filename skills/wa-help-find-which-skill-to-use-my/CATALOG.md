@@ -1,13 +1,13 @@
 # รายการคำสั่ง wa-
 
-รูปแบบชื่อ: `wa-[ใช้ทำอะไร]-[ทำอะไร]-[เจ้าของ]` พิมพ์ `/wa-design` จะเห็นเครื่องมือออกแบบทุกเจ้า
+รูปแบบชื่อ: `wa-[ใช้ทำอะไร]-[ทำอะไร]-[เจ้าของ]` เช่นพิมพ์ `/wa-ui` จะเห็นเครื่องมือหน้าตาเว็บทุกเจ้า `/wa-arch` จะเห็นเครื่องมือออกแบบโครงสร้างระบบ
 
-## เลือกเครื่องมือดีไซน์ตัวไหน
+## เลือกเครื่องมือหน้าตาเว็บ (wa-ui) ตัวไหน
 
-- **หน้าใหม่:** `/wa-design-new-webpage-hallmark` หรือทำครบทั้งสายด้วย `/wa-design-new-webpage-full-flow-my`
-- **หน้าเดิมที่ดูเหมือน AI ทำ:** `/wa-design-fix-ai-looking-webpage-unslop` หรือทำครบทั้งสายด้วย `/wa-design-fix-webpage-full-flow-my`
-- **อยากรื้อหน้าเดิมทั้งหน้า:** `/wa-design-rebuild-webpage-hallmark`
-- **อยากได้ภาพประกอบเส้นที่ขยับตามเมาส์:** `/wa-design-line-art-from-idea-hairline` หรือแปลง SVG เดิมด้วย `/wa-design-line-art-from-svg-hairline`
+- **หน้าใหม่:** `/wa-ui-new-page-hallmark` หรือทำครบทั้งสายด้วย `/wa-ui-new-page-full-flow-my`
+- **หน้าเดิมที่ดูเหมือน AI ทำ:** `/wa-ui-fix-ai-look-unslop` หรือทำครบทั้งสายด้วย `/wa-ui-fix-page-full-flow-my`
+- **อยากรื้อหน้าเดิมทั้งหน้า:** `/wa-ui-rebuild-page-hallmark`
+- **อยากได้ภาพประกอบเส้นที่ขยับตามเมาส์:** `/wa-ui-line-art-from-idea-hairline` หรือแปลง SVG เดิมด้วย `/wa-ui-line-art-from-svg-hairline`
 - ห้ามใช้ Hallmark กับ Unslop บนหน้าเดียวกันในรอบเดียว เพราะต่างคนต่างเลือกทิศทางดีไซน์ ส่วน Hairline ใช้ร่วมกับตัวไหนก็ได้
 
 ## ศัพท์ที่เจอบ่อย
@@ -54,6 +54,7 @@
 | `/wa-plan-feature-to-spec-and-issues-matt` | Matt Pocock | วางแผนฟีเจอร์ใหม่ครบสาย: ซักถามจนชัด → เขียน spec (เอกสารบอกว่าต้องสร้างอะไร) → แตกเป็น issue (งานย่อยบน GitHub ที่ติดตามได้) |
 | `/wa-plan-spec-issues-plus-glossary-matt` | Matt Pocock | เหมือนตัววางแผนฟีเจอร์ แต่ระหว่างซักถามจะจดศัพท์ของโปรเจกต์ลง GLOSSARY.md (อภิธานศัพท์) และบันทึกการตัดสินใจสำคัญเป็น ADR (Architecture Decision Record = บันทึกว่าเลือกอะไรเพราะอะไร) |
 | `/wa-plan-split-big-project-matt` | Matt Pocock | งานใหญ่ที่ต้องทำหลายวันหรือหลาย session: วาดแผนที่ว่ามีเรื่องอะไรต้องตัดสินใจบ้าง แล้วแตกเป็น issue |
+| `/wa-plan-try-idea-prototype-matt` | Matt Pocock | ซักถามเรื่องที่ยังตัดสินใจเรื่องดีไซน์ไม่ได้ แล้วทำต้นแบบทิ้งได้ (prototype) มาลองดูก่อน |
 
 ### wa-decide = ตัดสินใจ
 
@@ -67,27 +68,27 @@
 |---|---|---|
 | `/wa-research-topic-then-spec-matt` | Matt Pocock | ค้นข้อมูลจากแหล่งที่เชื่อถือได้พร้อมอ้างอิง → ซักถามเรื่องแผน → เขียน spec (เอกสารบอกว่าต้องสร้างอะไร) |
 
-### wa-design = ออกแบบ (หน้าเว็บ, ภาพ, ระบบ)
+### wa-ui = หน้าตาเว็บและภาพประกอบ
 
 | คำสั่ง | ของ | ทำอะไร |
 |---|---|---|
-| `/wa-design-fix-ai-looking-webpage-unslop` | Unslop | แก้หน้าเว็บเดิมที่ดูเหมือน AI ทำ (เช่นไล่สีม่วง เงาเรือง emoji เต็มไปหมด) ให้มีเอกลักษณ์ โดยไม่ต้องรื้อทั้งหน้า |
-| `/wa-design-fix-webpage-full-flow-my` | ของเรา | สายแก้หน้าเว็บเดิมครบในคำสั่งเดียว: Unslop แก้หน้าที่ดูเหมือน AI ทำ → ถามว่าเอาภาพ Hairline ไหม |
-| `/wa-design-improve-code-structure-matt` | Matt Pocock | สแกนโค้ดหาจุดที่โครงสร้างควรปรับให้ดีขึ้น ทำรายงานเป็นหน้าเว็บ แล้วแตกจุดที่เราเลือกเป็น issue (งานย่อยบน GitHub) |
-| `/wa-design-line-art-from-idea-hairline` | Hairline | วาดภาพประกอบลายเส้นมุมมองสามมิติเอียง (isometric) ที่ขยับตามเมาส์ จากไอเดียของเรา ได้เป็นไฟล์ HTML ไฟล์เดียว เหมาะทำภาพใหญ่หน้าแรกเว็บ (hero) |
-| `/wa-design-line-art-from-svg-hairline` | Hairline | แปลงไฟล์รูปเวกเตอร์ (SVG) ที่มีอยู่ เช่นโลโก้หรือไอคอน ให้เป็นภาพลายเส้นแบบ Hairline ที่ขยับตามเมาส์ |
-| `/wa-design-new-webpage-full-flow-my` | ของเรา | สายออกแบบหน้าเว็บใหม่ครบในคำสั่งเดียว: Hallmark สร้างหน้า → ถามว่าเอาภาพ Hairline ไหม → Hallmark ตรวจซ้ำ |
-| `/wa-design-new-webpage-hallmark` | Hallmark | สร้างหน้าเว็บใหม่ให้ดูเหมือนนักออกแบบทำ ไม่ใช่หน้าตาจืดๆ แบบที่ AI ชอบทำ (ใช้กับหน้าใหม่เท่านั้น) |
-| `/wa-design-rebuild-webpage-hallmark` | Hallmark | รื้อโครงหน้าเว็บเดิมแล้วออกแบบใหม่ทั้งหน้า แต่เก็บเนื้อหาและแบรนด์ไว้เหมือนเดิม |
-| `/wa-design-score-webpage-hallmark` | Hallmark | ให้คะแนนหน้าเว็บเดิมว่าดูเหมือน AI ทำตรงไหนบ้าง ได้รายงานอย่างเดียว ไม่แก้ไฟล์ |
-| `/wa-design-system-doc-1-brainstorm-egm` | Google EGM | EGM ขั้นที่ 1: เปลี่ยนไอเดียที่ยังไม่ชัดให้เป็นสรุปแนวคิด (concepts brief) ที่เป็นระบบ |
-| `/wa-design-system-doc-2-draft-egm` | Google EGM | EGM ขั้นที่ 2: เขียนเอกสารออกแบบระบบ (design doc) ทีละหัวข้อจากสรุปแนวคิดขั้นที่ 1 |
-| `/wa-design-system-doc-3-review-egm` | Google EGM | EGM ขั้นที่ 3: ส่ง AI ตัวใหม่หลายตัวที่ไม่รู้บริบท (goldfish) มารีวิวเอกสารออกแบบ หาจุดที่ไม่ชัดหรือผิด |
-| `/wa-design-system-doc-4-fix-egm` | Google EGM | EGM ขั้นที่ 4: รวมข้อติจากผู้รีวิวขั้นที่ 3 แล้วแก้เอกสารออกแบบตาม |
-| `/wa-design-system-doc-auto-review-egm` | Google EGM | EGM แบบอัตโนมัติ: รีวิวแล้วแก้วนซ้ำไปเรื่อยๆ จนเอกสารออกแบบผ่าน (ใช้ token เยอะ) |
-| `/wa-design-system-doc-quick-egm` | Google EGM | EGM แบบย่อ 5 ขั้น สำหรับงานเล็ก เช่นแก้ spec นิดหน่อย refactor (จัดโค้ดใหม่โดยไม่เปลี่ยนการทำงาน) หรือแก้บั๊ก |
-| `/wa-design-system-doc-start-egm` | Google EGM | เริ่มหรือทำต่อกระบวนการ EGM ของ Google: เขียนเอกสารออกแบบระบบก่อนเขียนโค้ด แล้วให้ AI ตัวใหม่ที่ไม่รู้บริบทมาช่วยรีวิว (EGM = Elephant-Goldfish Model ช้าง = ตัวที่รู้เรื่องเยอะ ปลาทอง = ตัวที่ไม่รู้อะไรเลย) |
-| `/wa-design-try-idea-prototype-matt` | Matt Pocock | ซักถามเรื่องที่ยังตัดสินใจเรื่องดีไซน์ไม่ได้ แล้วทำต้นแบบทิ้งได้ (prototype) มาลองดูก่อน |
+| `/wa-ui-fix-ai-look-unslop` | Unslop | แก้หน้าเว็บเดิมที่ดูเหมือน AI ทำ (เช่นไล่สีม่วง เงาเรือง emoji เต็มไปหมด) ให้มีเอกลักษณ์ โดยไม่ต้องรื้อทั้งหน้า |
+| `/wa-ui-fix-page-full-flow-my` | ของเรา | สายแก้หน้าเว็บเดิมครบในคำสั่งเดียว: Unslop แก้หน้าที่ดูเหมือน AI ทำ → ถามว่าเอาภาพ Hairline ไหม |
+| `/wa-ui-line-art-from-idea-hairline` | Hairline | วาดภาพประกอบลายเส้นมุมมองสามมิติเอียง (isometric) ที่ขยับตามเมาส์ จากไอเดียของเรา ได้เป็นไฟล์ HTML ไฟล์เดียว เหมาะทำภาพใหญ่หน้าแรกเว็บ (hero) |
+| `/wa-ui-line-art-from-svg-hairline` | Hairline | แปลงไฟล์รูปเวกเตอร์ (SVG) ที่มีอยู่ เช่นโลโก้หรือไอคอน ให้เป็นภาพลายเส้นแบบ Hairline ที่ขยับตามเมาส์ |
+| `/wa-ui-new-page-full-flow-my` | ของเรา | สายออกแบบหน้าเว็บใหม่ครบในคำสั่งเดียว: Hallmark สร้างหน้า → ถามว่าเอาภาพ Hairline ไหม → Hallmark ตรวจซ้ำ |
+| `/wa-ui-new-page-hallmark` | Hallmark | สร้างหน้าเว็บใหม่ให้ดูเหมือนนักออกแบบทำ ไม่ใช่หน้าตาจืดๆ แบบที่ AI ชอบทำ (ใช้กับหน้าใหม่เท่านั้น) |
+| `/wa-ui-rebuild-page-hallmark` | Hallmark | รื้อโครงหน้าเว็บเดิมแล้วออกแบบใหม่ทั้งหน้า แต่เก็บเนื้อหาและแบรนด์ไว้เหมือนเดิม |
+| `/wa-ui-score-page-hallmark` | Hallmark | ให้คะแนนหน้าเว็บเดิมว่าดูเหมือน AI ทำตรงไหนบ้าง ได้รายงานอย่างเดียว ไม่แก้ไฟล์ |
+
+### wa-arch = ออกแบบโครงสร้างระบบ (architecture)
+
+| คำสั่ง | ของ | ทำอะไร |
+|---|---|---|
+| `/wa-arch-auto-review-loop-egm` | Google EGM | EGM แบบอัตโนมัติ: รีวิวแล้วแก้วนซ้ำไปเรื่อยๆ จนเอกสารออกแบบผ่าน (ใช้ token เยอะ) |
+| `/wa-arch-design-doc-egm` | Google EGM | ออกแบบระบบแบบ EGM ของ Google ครบทั้งสาย: ระดมไอเดีย → เขียนเอกสารออกแบบ (design doc) → ให้ AI ตัวใหม่ที่ไม่รู้บริบทรีวิว → แก้ตาม ถ้าเคยเริ่มไว้แล้วจะทำต่อจากขั้นที่ค้าง (EGM = Elephant-Goldfish Model ช้าง = ตัวที่รู้เรื่องเยอะ ปลาทอง = ตัวที่ไม่รู้อะไรเลย) |
+| `/wa-arch-improve-code-structure-matt` | Matt Pocock | สแกนโค้ดหาจุดที่โครงสร้างควรปรับให้ดีขึ้น ทำรายงานเป็นหน้าเว็บ แล้วแตกจุดที่เราเลือกเป็น issue (งานย่อยบน GitHub) |
+| `/wa-arch-quick-check-egm` | Google EGM | EGM แบบย่อ 5 ขั้น สำหรับงานเล็ก เช่นแก้ spec นิดหน่อย refactor (จัดโค้ดใหม่โดยไม่เปลี่ยนการทำงาน) หรือแก้บั๊ก |
 
 ### wa-code = เขียนโค้ด
 
