@@ -1,8 +1,8 @@
 ---
-name: ask-me-until-plan-clear-matt
-description: ให้ Claude ซักถามเราเรื่องแผนงานทีละข้อ จนทุกประเด็นชัด ก่อนเริ่มลงมือ Use only when the user types this command.
+name: decide-then-questionnaire-matt
+description: ซักถามเรื่องที่ต้องตัดสินใจ ถ้าเราตัดสินใจเองไม่ได้ จะทำเป็นแบบสอบถามไปถามคนที่ตัดสินใจได้
 ---
-<!-- Bundles grill-me from mattpocock/skills (MIT, see LICENSE-mattpocock) -->
+<!-- Bundles grill-me, to-questionnaire from mattpocock/skills (MIT, see LICENSE-mattpocock) -->
 
 ## ภาษา
 - คุยกับผู้ใช้เป็นภาษาไทยเสมอ: คำถาม คำตอบ สรุป และการขออนุญาต
@@ -13,7 +13,8 @@ description: ให้ Claude ซักถามเราเรื่องแ�
 
 ตัวรวม (pipeline) ทำตามลำดับนี้ทีละขั้น:
 
-1. **grill-me**: อ่านไฟล์ [steps/grill-me/SKILL.md](steps/grill-me/SKILL.md) (ที่อยู่เต็ม `${CLAUDE_SKILL_DIR}/modes/ask-me-until-plan-clear-matt/steps/grill-me/SKILL.md`) แล้วทำตามทั้งหมด ไฟล์อื่นที่มันอ้างถึงอยู่ในโฟลเดอร์เดียวกัน
+1. **grill-me**: อ่านไฟล์ [steps/grill-me/SKILL.md](steps/grill-me/SKILL.md) (ที่อยู่เต็ม `${CLAUDE_SKILL_DIR}/modes/decide-then-questionnaire-matt/steps/grill-me/SKILL.md`) แล้วทำตามทั้งหมด ไฟล์อื่นที่มันอ้างถึงอยู่ในโฟลเดอร์เดียวกัน
+2. **to-questionnaire**: อ่านไฟล์ [steps/to-questionnaire/SKILL.md](steps/to-questionnaire/SKILL.md) (ที่อยู่เต็ม `${CLAUDE_SKILL_DIR}/modes/decide-then-questionnaire-matt/steps/to-questionnaire/SKILL.md`) แล้วทำตามทั้งหมด ไฟล์อื่นที่มันอ้างถึงอยู่ในโฟลเดอร์เดียวกัน
 
 กฎ:
 - จบแต่ละขั้นให้สรุปผลสั้นๆ แล้วถามผู้ใช้ก่อนไปขั้นถัดไป
