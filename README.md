@@ -22,6 +22,16 @@ cd skills && ./install.sh
 
 skill ของ Matt ที่ตั้งให้คนสั่งเอง (grill-me, to-spec, to-tickets ฯลฯ) Claude เรียกต่อเองไม่ได้ จึงคัดลอกเนื้อหามาไว้ใน `steps/` ของโหมดของ matt (MIT ดู `LICENSE-mattpocock`) Hairline ไม่มี plugin จึงคัดลอก skill มาไว้ในโหมดของ hairline (MIT ดู `LICENSE-hairline`) ส่วนของ unslop, hallmark, egm, claude เป็นทางลัดไปยัง plugin ต้นทาง ไม่ได้คัดลอกไฟล์มา
 
+## ใช้บน claude.ai (เว็บ แอป และ Cowork)
+
+```bash
+python3 tools/build_zips.py
+```
+
+ได้ไฟล์ ZIP 9 ไฟล์ใน `dist/claude-ai/` แล้วไปที่ claude.ai → Customize → Skills → + → Create skill → Upload a skill อัปโหลดทีละไฟล์ (ต้องเปิด Settings → Capabilities → Code execution / Create and edit files ไว้ก่อน)
+
+บน claude.ai ใช้ได้เต็มที่: `wa-interview`, `wa-learn`, `wa-help`, รายงาน Word ไทยใน `wa-docs` และการเขียน spec ใน `wa-plan` ส่วนโหมดที่ต้องใช้ plugin อื่น (Hallmark, Unslop, EGM, skill ของ Matt บางตัว) หรือ git/GitHub ให้ใช้ใน Claude Code
+
 <!-- commands -->
 
 มีคำสั่ง 9 ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำ แล้วมันจะเลือกโหมดให้เอง เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`
