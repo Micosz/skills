@@ -1,0 +1,17 @@
+{
+  "name": "wa",
+  "displayName": "Wa Skills (Micosz)",
+  "version": "1.0.0",
+  "description": "ชุดคำสั่ง wa- ของ Micosz สำหรับ Gemini Antigravity (คุยภาษาไทย ครบทั้ง 9 คำสั่ง 38 โหมด): ช่วยเหลือ ซักถาม วางแผน ออกแบบระบบ (EGM) ออกแบบ UI/ภาพลายเส้น (Hallmark, Unslop, Hairline) เขียนโค้ด/แก้บั๊ก ทำเอกสาร/รายงาน Word ไทย เรียนรู้ และตั้งค่าโปรเจกต์",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "Micosz",
+    "url": "https://github.com/Micosz"
+  },
+  "repository": "https://github.com/Micosz/skills",
+  "suggestedPrompts": [
+    "/wa-help ช่วยแนะนำหน่อยว่างานที่เราจะทำควรใช้คำสั่ง wa- ตัวไหน",
+    "/wa-plan วางแผนฟีเจอร์ใหม่ตั้งแต่ซักถามจนได้ spec และ issue",
+    "/wa-ui ออกแบบหรือแก้หน้าเว็บให้ดูไม่เหมือน AI ทำ"
+  ]
+}

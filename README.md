@@ -18,9 +18,20 @@ cd skills && ./install.sh
 
 `install.sh` จะติดตั้ง plugin ต้นทาง (Matt Pocock, Ponytail, Unslop, EGM, Hallmark, Claude Code Setup) และคัดลอกคำสั่ง `wa-` ไปไว้ที่ `~/.claude/skills` รันซ้ำได้ ใช้ตอนอัปเดตด้วย
 
-**แก้ skill แล้ว:** แก้ไฟล์ `MODE.md` ในโหมดที่ต้องการ แล้วรัน `python3 tools/build.py` เพื่อสร้างตารางโหมด รายการคำสั่ง และ README ใหม่ แล้วรัน `./install.sh`
+**แก้ skill แล้ว:** แก้ไฟล์ `MODE.md` ในโหมดที่ต้องการ แล้วรัน `python3 tools/build.py && python3 tools/build_antigravity.py` เพื่อสร้างตารางโหมด รายการคำสั่ง โฟลเดอร์ `antigravity/` และ README ใหม่ แล้วรัน `./install.sh` (สำหรับ Claude Code) หรือ `./install-antigravity.sh` (สำหรับ Gemini Antigravity)
 
 skill ของ Matt ที่ตั้งให้คนสั่งเอง (grill-me, to-spec, to-tickets ฯลฯ) Claude เรียกต่อเองไม่ได้ จึงคัดลอกเนื้อหามาไว้ใน `steps/` ของโหมดของ matt (MIT ดู `LICENSE-mattpocock`) Hairline ไม่มี plugin จึงคัดลอก skill มาไว้ในโหมดของ hairline (MIT ดู `LICENSE-hairline`) ส่วนของ unslop, hallmark, egm, claude เป็นทางลัดไปยัง plugin ต้นทาง ไม่ได้คัดลอกไฟล์มา
+
+## ใช้บน Gemini Antigravity
+
+โฟลเดอร์ `antigravity/` แปลงทุกคำสั่งและทุกโหมดเป็น Native Global Plugin ของ **Gemini Antigravity** พร้อมรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline และ Antigravity Setup) ไว้ใน `antigravity/vendors/` เรียบร้อย ใช้ได้ครบทั้ง 9 คำสั่ง 38 โหมดกับทุกโปรเจกต์โดยไม่ต้องมี Claude Code CLI:
+
+```bash
+git clone https://github.com/Micosz/skills.git
+cd skills && ./install-antigravity.sh
+```
+
+หรือบอก Gemini Antigravity ในเครื่องนั้นว่า `"clone https://github.com/Micosz/skills.git แล้วรัน install-antigravity.sh ให้หน่อย"` จากนั้นพิมพ์ `/wa-help` หรือ `wa-help` ในแชตได้เลย
 
 ## ใช้บน claude.ai (เว็บ แอป และ Cowork)
 
