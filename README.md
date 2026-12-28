@@ -30,7 +30,7 @@ skill ของ Matt ที่ตั้งให้คนสั่งเอง (
 
 ## ใช้บน Gemini Antigravity
 
-โฟลเดอร์ `antigravity/` แปลงทุกคำสั่งและทุกโหมดเป็น Native Global Plugin ของ **Gemini Antigravity** พร้อมรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline และ Antigravity Setup) ไว้ใน `antigravity/vendors/` เรียบร้อย ใช้ได้ครบทั้ง 9 คำสั่ง 38 โหมดกับทุกโปรเจกต์โดยไม่ต้องมี Claude Code CLI:
+โฟลเดอร์ `antigravity/` แปลงทุกคำสั่งและทุกโหมดเป็น Native Global Plugin ของ **Gemini Antigravity** พร้อมรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline และ Antigravity Setup) ไว้ใน `antigravity/vendors/` เรียบร้อย ใช้ได้ครบ 9 คำสั่ง 38 โหมด (ยกเว้น `wa-optimize` ที่ใช้เครื่องมือของ Claude)กับทุกโปรเจกต์โดยไม่ต้องมี Claude Code CLI:
 
 ```bash
 git clone https://github.com/Micosz/skills.git
@@ -45,13 +45,13 @@ cd skills && ./install-antigravity.sh
 python3 tools/build_zips.py
 ```
 
-ได้ไฟล์ ZIP 9 ไฟล์ใน `dist/claude-ai/` แล้วไปที่ claude.ai → Customize → Skills → + → Create skill → Upload a skill อัปโหลดทีละไฟล์ (ต้องเปิด Settings → Capabilities → Code execution / Create and edit files ไว้ก่อน)
+ได้ไฟล์ ZIP 10 ไฟล์ใน `dist/claude-ai/` แล้วไปที่ claude.ai → Customize → Skills → + → Create skill → Upload a skill อัปโหลดทีละไฟล์ (ต้องเปิด Settings → Capabilities → Code execution / Create and edit files ไว้ก่อน)
 
 บน claude.ai ใช้ได้เต็มที่: `wa-interview`, `wa-learn`, `wa-help`, รายงาน Word ไทยใน `wa-docs` และการเขียน spec ใน `wa-plan` ส่วนโหมดที่ต้องใช้ plugin อื่น (Hallmark, Unslop, EGM, skill ของ Matt บางตัว) หรือ git/GitHub ให้ใช้ใน Claude Code
 
 <!-- commands -->
 
-มีคำสั่ง 9 ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำ แล้วมันจะเลือกโหมดให้เอง เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`
+มีคำสั่ง 10 ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำ แล้วมันจะเลือกโหมดให้เอง เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`
 
 - **แค่อยากคุยให้เรื่องชัด:** `/wa-interview`
 - **อยากให้วางแผนครบจนได้ spec และ issue:** `/wa-plan`
@@ -65,6 +65,7 @@ python3 tools/build_zips.py
 | `/wa-arch` | **ออกแบบโครงสร้างระบบ:** เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) และหาจุดที่โครงสร้างโค้ดควรปรับ |
 | `/wa-ui` | **หน้าตาเว็บและภาพประกอบ:** สร้าง แก้ รื้อ หรือให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline) |
 | `/wa-code` | **เขียนโค้ดและแก้บั๊ก:** เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก |
+| `/wa-optimize` | **ปรับโปรเจกต์:** ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว |
 | `/wa-docs` | **เอกสาร:** รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน |
 | `/wa-learn` | **เรียนรู้:** ให้ Claude สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด |
 | `/wa-setup` | **ตั้งค่าโปรเจกต์:** ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำ automation |

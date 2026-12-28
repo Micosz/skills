@@ -10,7 +10,8 @@ assert os.path.isdir("skills") and os.path.isdir(f"{DEST}/vendors"), "Run from r
 
 if os.path.exists(f"{DEST}/skills"):
     shutil.rmtree(f"{DEST}/skills")
-shutil.copytree("skills", f"{DEST}/skills")
+# wa-optimize relies on Claude Code skills, so it stays out of this bundle.
+shutil.copytree("skills", f"{DEST}/skills", ignore=shutil.ignore_patterns("wa-optimize"))
 
 mp_wanted = {
     "diagnosing-bugs", "pr", "wizard", "research", "prototype", "domain-modeling",

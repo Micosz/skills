@@ -12,6 +12,7 @@
     "./skills/wa-help",
     "./skills/wa-interview",
     "./skills/wa-learn",
+    "./skills/wa-optimize",
     "./skills/wa-plan",
     "./skills/wa-setup",
     "./skills/wa-ui"

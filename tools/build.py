@@ -12,6 +12,7 @@ RT = {
     "wa-arch": ("ออกแบบโครงสร้างระบบ", "เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) และหาจุดที่โครงสร้างโค้ดควรปรับ"),
     "wa-ui": ("หน้าตาเว็บและภาพประกอบ", "สร้าง แก้ รื้อ หรือให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline)"),
     "wa-code": ("เขียนโค้ดและแก้บั๊ก", "เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก"),
+    "wa-optimize": ("ปรับโปรเจกต์", "ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว"),
     "wa-docs": ("เอกสาร", "รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน"),
     "wa-learn": ("เรียนรู้", "ให้ Claude สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด"),
     "wa-setup": ("ตั้งค่าโปรเจกต์", "ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำ automation"),
@@ -37,6 +38,8 @@ def modes(r):
 
 for r in ORDER:
     t, w = RT[r]; ms = modes(r)
+    if not ms:
+        continue  # wa-optimize has no modes: its SKILL.md is written by hand
     rows = "\n".join(f"| `{m}` | {o} | {d} |" for m, o, d in ms)
     open(f"skills/{r}/SKILL.md", "w").write(f"""---
 name: {r}
@@ -58,7 +61,7 @@ description: {t}: {w} บอกสิ่งที่จะทำต่อท้�
 
 extra = open("tools/catalog_extra.md").read().rstrip()
 top = "| คำสั่ง | ใช้ตอน |\n|---|---|\n" + "\n".join(f"| `/{r}` | **{RT[r][0]}:** {RT[r][1]} |" for r in ORDER)
-sec = "\n".join(f"\n### /{r} = {RT[r][0]}\n\n| โหมด | ของ | ทำอะไร |\n|---|---|---|\n" + "\n".join(f"| `{m}` | {o} | {d} |" for m, o, d in modes(r)) for r in ORDER)
+sec = "\n".join(f"\n### /{r} = {RT[r][0]}\n\n| โหมด | ของ | ทำอะไร |\n|---|---|---|\n" + "\n".join(f"| `{m}` | {o} | {d} |" for m, o, d in modes(r)) for r in ORDER if modes(r))
 body = (f"มีคำสั่ง {len(ORDER)} ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำ แล้วมันจะเลือกโหมดให้เอง เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`\n\n"
         "- **แค่อยากคุยให้เรื่องชัด:** `/wa-interview`\n- **อยากให้วางแผนครบจนได้ spec และ issue:** `/wa-plan`\n"
         "- **Ponytail แยกไว้ต่างหาก ไม่อยู่ใน wa-:** มันเปิดตัวเองทุก session ใช้คำสั่งของมันตรงๆ เช่น `/ponytail:ponytail-review`\n\n"
