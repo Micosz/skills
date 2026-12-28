@@ -10,21 +10,23 @@ skill ของ Micosz สำหรับ Claude Code ทุกคำสั่�
 **ให้ AI ลงให้ (Mac และ Windows):** เปิด Claude Code ในเครื่องใหม่ แล้ววางข้อความนี้
 
 ```text
-ติดตั้ง https://github.com/Micosz/skills ให้หน่อย: clone ไปที่ ~/micosz-skills (ถ้ามีแล้วให้ git pull) อ่าน install.sh แล้วรันด้วย bash บน Windows ให้ใช้ Git Bash ถ้าขาด git หรือ claude CLI ให้บอกวิธีลงก่อน เสร็จแล้วตรวจว่ามี ~/.claude/micosz.md, บรรทัด @micosz.md ใน ~/.claude/CLAUDE.md และ ~/.claude/skills/wa-help แล้วรายงานว่ามีอะไรลงไม่สำเร็จ
+ติดตั้ง https://github.com/Micosz/skills ให้หน่อย: clone ไปที่ ~/micosz-skills (ถ้ามีแล้วให้ git pull) อ่าน install.sh แล้วรันด้วย bash บน Windows ให้ใช้ Git Bash ถ้าขาด git ให้บอกวิธีลงก่อน เสร็จแล้วตรวจว่ามี ~/.claude/micosz.md และบรรทัด @micosz.md ใน ~/.claude/CLAUDE.md และตรวจว่าบัญชี Claude ที่ล็อกอินอยู่มี skill wa-help แล้วรายงานว่ามีอะไรลงไม่สำเร็จ
 ```
 
-**ลงเอง:** ต้องมี Git และ Claude Code CLI (Windows รันใน Git Bash)
+**ลงเอง:** ต้องมี Git (Windows รันใน Git Bash)
 
 ```bash
 git clone https://github.com/Micosz/skills.git ~/micosz-skills
 bash ~/micosz-skills/install.sh
 ```
 
-`install.sh` จะติดตั้ง plugin ต้นทาง (Matt Pocock, Ponytail, Unslop, EGM, Hallmark, Claude Code Setup) คัดลอกคำสั่ง `wa-` ไปไว้ที่ `~/.claude/skills` และติดตั้งกฎส่วนตัวจาก `rules/micosz.md` โดยไม่ทับ `CLAUDE.md` เดิม รันซ้ำได้ ใช้ตอนอัปเดตด้วย
+`install.sh` ติดตั้งแค่กฎส่วนตัวจาก `rules/micosz.md` โดยไม่ทับ `CLAUDE.md` เดิม รันซ้ำได้ ส่วน skill และ plugin อยู่ในบัญชี claude.ai จึงตามไปเองเมื่อล็อกอินบัญชีเดิม
+
+**ใช้คำสั่ง `claude` ใน Terminal:** Terminal ไม่เห็น skill จากบัญชี ให้รัน `bash ~/micosz-skills/install.sh --terminal` เพื่อลง `wa-` และ plugin ในเครื่องด้วย (ต้องมี Claude Code CLI) แต่แอป Claude บนเครื่องนั้นจะแสดง skill ซ้ำสองชุด
 
 **แก้กฎแล้ว:** แก้ `rules/micosz.md` แล้ว push จากนั้นให้แต่ละเครื่อง `git pull` และรัน `install.sh` ใหม่ repo นี้เป็น public ห้ามใส่ token รหัสผ่าน หรือข้อมูลส่วนตัว
 
-**แก้ skill แล้ว:** แก้ไฟล์ `MODE.md` ในโหมดที่ต้องการ แล้วรัน `python3 tools/build.py && python3 tools/build_antigravity.py` เพื่อสร้างตารางโหมด รายการคำสั่ง โฟลเดอร์ `antigravity/` และ README ใหม่ แล้วรัน `./install.sh` (สำหรับ Claude Code) หรือ `./install-antigravity.sh` (สำหรับ Gemini Antigravity)
+**แก้ skill แล้ว:** แก้ไฟล์ `MODE.md` ในโหมดที่ต้องการ แล้วรัน `python3 tools/build.py && python3 tools/build_antigravity.py` เพื่อสร้างตารางโหมด รายการคำสั่ง โฟลเดอร์ `antigravity/` และ README ใหม่ แล้วสร้าง ZIP ใหม่ไปอัปโหลดทับในบัญชีตามหัวข้อ "ใช้บน claude.ai" หรือรัน `./install.sh --terminal` (สำหรับ Terminal) หรือ `./install-antigravity.sh` (สำหรับ Gemini Antigravity)
 
 skill ของ Matt ที่ตั้งให้คนสั่งเอง (grill-me, to-spec, to-tickets ฯลฯ) Claude เรียกต่อเองไม่ได้ จึงคัดลอกเนื้อหามาไว้ใน `steps/` ของโหมดของ matt (MIT ดู `LICENSE-mattpocock`) Hairline ไม่มี plugin จึงคัดลอก skill มาไว้ในโหมดของ hairline (MIT ดู `LICENSE-hairline`) ส่วนของ unslop, hallmark, egm, claude เป็นทางลัดไปยัง plugin ต้นทาง ไม่ได้คัดลอกไฟล์มา
 
