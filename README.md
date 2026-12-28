@@ -32,7 +32,7 @@ skill ของ Matt ที่ตั้งให้คนสั่งเอง (
 
 ## ใช้บน Gemini Antigravity
 
-โฟลเดอร์ `antigravity/` แปลงทุกคำสั่งและทุกโหมดเป็น Native Global Plugin ของ **Gemini Antigravity** พร้อมรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline และ Antigravity Setup) ไว้ใน `antigravity/vendors/` เรียบร้อย ใช้ได้ครบ 9 คำสั่ง 38 โหมด (ยกเว้น `wa-optimize` ที่ใช้เครื่องมือของ Claude)กับทุกโปรเจกต์โดยไม่ต้องมี Claude Code CLI:
+โฟลเดอร์ `antigravity/` แปลงทุกคำสั่งและทุกโหมดเป็น Native Global Plugin ของ **Gemini Antigravity** พร้อมรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline และ Antigravity Setup) ไว้ใน `antigravity/vendors/` เรียบร้อย ใช้ได้ครบ 9 คำสั่ง 39 โหมด (ยกเว้น `wa-optimize` ที่ใช้เครื่องมือของ Claude)กับทุกโปรเจกต์โดยไม่ต้องมี Claude Code CLI:
 
 ```bash
 git clone https://github.com/Micosz/skills.git
@@ -65,7 +65,7 @@ python3 tools/build_zips.py
 | `/wa-interview` | **คุยอย่างเดียว:** ให้ Claude ซักถามเราจนเรื่องชัด ไม่เขียน spec ไม่สร้าง issue ไม่แก้โค้ด |
 | `/wa-plan` | **วางแผนครบสาย:** ซักถาม แล้วเขียน spec แตกเป็น issue, ค้นคว้าก่อนวางแผน, ทำต้นแบบลองไอเดีย, คัดแยก issue |
 | `/wa-arch` | **ออกแบบโครงสร้างระบบ:** เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) และหาจุดที่โครงสร้างโค้ดควรปรับ |
-| `/wa-ui` | **หน้าตาเว็บและภาพประกอบ:** สร้าง แก้ รื้อ หรือให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline) |
+| `/wa-ui` | **หน้าตาเว็บและภาพประกอบ:** ทำเว็บอลังการ 3D และ scroll animation (ค่าเริ่มต้น) หรือแบบเรียบ แก้ รื้อ ให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline) |
 | `/wa-code` | **เขียนโค้ดและแก้บั๊ก:** เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก |
 | `/wa-optimize` | **ปรับโปรเจกต์:** ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว |
 | `/wa-docs` | **เอกสาร:** รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน |
@@ -75,7 +75,8 @@ python3 tools/build_zips.py
 ถ้าอยากเจาะจงโหมด พิมพ์ชื่อโหมดต่อท้าย เช่น `/wa-ui fix-ai-look-unslop`
 
 ## เลือกโหมดของ /wa-ui ตัวไหน
-- **หน้าใหม่:** `new-page-hallmark` หรือทำครบสายด้วย `new-page-full-flow-my`
+- **หน้าใหม่ หรืออยากได้ 3D และ scroll animation (ค่าเริ่มต้น):** `new-page-wow-my`
+- **หน้าใหม่แบบเรียบ:** `new-page-hallmark` หรือทำครบสายด้วย `new-page-full-flow-my`
 - **หน้าเดิมที่ดูเหมือน AI ทำ:** `fix-ai-look-unslop` หรือทำครบสายด้วย `fix-page-full-flow-my`
 - **อยากรื้อหน้าเดิมทั้งหน้า:** `rebuild-page-hallmark`
 - **อยากได้ภาพลายเส้นที่ขยับตามเมาส์:** `line-art-from-idea-hairline` หรือแปลง SVG เดิมด้วย `line-art-from-svg-hairline`
@@ -155,6 +156,7 @@ python3 tools/build_zips.py
 | `line-art-from-svg-hairline` | Hairline | แปลงไฟล์รูปเวกเตอร์ (SVG) ที่มีอยู่ เช่นโลโก้หรือไอคอน ให้เป็นภาพลายเส้นแบบ Hairline ที่ขยับตามเมาส์ |
 | `new-page-full-flow-my` | ของเรา | สายออกแบบหน้าเว็บใหม่ครบในคำสั่งเดียว: Hallmark สร้างหน้า → ถามว่าเอาภาพ Hairline ไหม → Hallmark ตรวจซ้ำ |
 | `new-page-hallmark` | Hallmark | สร้างหน้าเว็บใหม่ให้ดูเหมือนนักออกแบบทำ ไม่ใช่หน้าตาจืดๆ แบบที่ AI ชอบทำ (ใช้กับหน้าใหม่เท่านั้น) |
+| `new-page-wow-my` | ของเรา | (ค่าเริ่มต้น) ทำหน้าเว็บอลังการด้วย 3D และแอนิเมชันตามการเลื่อนหน้าจอ ทั้งหน้าใหม่และเพิ่มลูกเล่นให้หน้าเดิม |
 | `rebuild-page-hallmark` | Hallmark | รื้อโครงหน้าเว็บเดิมแล้วออกแบบใหม่ทั้งหน้า แต่เก็บเนื้อหาและแบรนด์ไว้เหมือนเดิม |
 | `score-page-hallmark` | Hallmark | ให้คะแนนหน้าเว็บเดิมว่าดูเหมือน AI ทำตรงไหนบ้าง ได้รายงานอย่างเดียว ไม่แก้ไฟล์ |
 

@@ -1,7 +1,8 @@
 ถ้าอยากเจาะจงโหมด พิมพ์ชื่อโหมดต่อท้าย เช่น `/wa-ui fix-ai-look-unslop`
 
 ## เลือกโหมดของ /wa-ui ตัวไหน
-- **หน้าใหม่:** `new-page-hallmark` หรือทำครบสายด้วย `new-page-full-flow-my`
+- **หน้าใหม่ หรืออยากได้ 3D และ scroll animation (ค่าเริ่มต้น):** `new-page-wow-my`
+- **หน้าใหม่แบบเรียบ:** `new-page-hallmark` หรือทำครบสายด้วย `new-page-full-flow-my`
 - **หน้าเดิมที่ดูเหมือน AI ทำ:** `fix-ai-look-unslop` หรือทำครบสายด้วย `fix-page-full-flow-my`
 - **อยากรื้อหน้าเดิมทั้งหน้า:** `rebuild-page-hallmark`
 - **อยากได้ภาพลายเส้นที่ขยับตามเมาส์:** `line-art-from-idea-hairline` หรือแปลง SVG เดิมด้วย `line-art-from-svg-hairline`
