@@ -1,13 +1,13 @@
 # wa — Micosz's Skills Plugin for Gemini Antigravity
 
-ชุดคำสั่ง `wa-` (和) ของ Micosz แปลงเป็น Native Global Plugin สำหรับ **Gemini Antigravity** รวมทั้ง 9 คำสั่ง 39 โหมด และรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline, Antigravity Setup) ไว้ในตัวเรียบร้อย ไม่ต้องพึ่งพา Claude Code CLI
+ชุดคำสั่ง `wa-` (和) และกฎส่วนตัว (`rules/AGENTS.md`) ของ Micosz แปลงเป็น Native Global Plugin สำหรับ **Gemini Antigravity** รวมทั้ง 10 คำสั่ง 39 โหมด และรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline, Antigravity Setup) ไว้ในตัวเรียบร้อย ไม่ต้องพึ่งพา Claude Code CLI
 
 ## ติดตั้ง
 รัน `./install-antigravity.sh` จาก root ของ repo นี้ ระบบจะคัดลอกปลั๊กอินไปไว้ที่ `~/.gemini/config/plugins/wa/` (Global ใช้ได้กับทุกโปรเจกต์)
 
 # รายการคำสั่ง wa- (สำหรับ Gemini Antigravity)
 
-มีคำสั่ง 9 ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำในช่องแชตได้เลย เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ` หรือ `wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`
+มีคำสั่ง 10 ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำในช่องแชตได้เลย เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ` หรือ `wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`
 
 - **แค่อยากคุยให้เรื่องชัด:** `/wa-interview`
 - **อยากให้วางแผนครบจนได้ spec และ issue:** `/wa-plan`
@@ -20,6 +20,7 @@
 | `/wa-arch` (หรือ `wa-arch`) | **ออกแบบโครงสร้างระบบ:** เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) และหาจุดที่โครงสร้างโค้ดควรปรับ |
 | `/wa-ui` (หรือ `wa-ui`) | **หน้าตาเว็บและภาพประกอบ:** ทำเว็บอลังการ 3D และ scroll animation (ค่าเริ่มต้น) หรือแบบเรียบ แก้ รื้อ ให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline) |
 | `/wa-code` (หรือ `wa-code`) | **เขียนโค้ดและแก้บั๊ก:** เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก |
+| `/wa-optimize` (หรือ `wa-optimize`) | **ปรับโปรเจกต์:** ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว |
 | `/wa-docs` (หรือ `wa-docs`) | **เอกสาร:** รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน |
 | `/wa-learn` (หรือ `wa-learn`) | **เรียนรู้:** ให้ AI สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด |
 | `/wa-setup` (หรือ `wa-setup`) | **ตั้งค่าโปรเจกต์:** ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำการตั้งค่า Antigravity |

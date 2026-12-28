@@ -11,6 +11,7 @@ cp -R "$HERE/antigravity" "$TARGET"
 
 echo "== ติดตั้งปลั๊กอิน wa สำหรับ Gemini Antigravity เรียบร้อยแล้ว"
 echo "  ตำแหน่ง: $TARGET"
+[ -f "$TARGET/rules/AGENTS.md" ] && echo "  กฎส่วนตัว: $TARGET/rules/AGENTS.md"
 ls "$TARGET/skills" | grep '^wa-' | sed 's/^/  \//'
 echo
 echo "ใช้งานได้กับทุกโปรเจกต์ทันที พิมพ์ /wa-help หรือ wa-help ในช่องแชตได้เลย"

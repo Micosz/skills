@@ -32,7 +32,7 @@ skill ของ Matt ที่ตั้งให้คนสั่งเอง (
 
 ## ใช้บน Gemini Antigravity
 
-โฟลเดอร์ `antigravity/` แปลงทุกคำสั่งและทุกโหมดเป็น Native Global Plugin ของ **Gemini Antigravity** พร้อมรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline และ Antigravity Setup) ไว้ใน `antigravity/vendors/` เรียบร้อย ใช้ได้ครบ 9 คำสั่ง 39 โหมด (ยกเว้น `wa-optimize` ที่ใช้เครื่องมือของ Claude)กับทุกโปรเจกต์โดยไม่ต้องมี Claude Code CLI:
+โฟลเดอร์ `antigravity/` แปลงทุกคำสั่ง ทุกโหมด และกฎส่วนตัว (`rules/micosz.md` → `antigravity/rules/AGENTS.md`) เป็น Native Global Plugin ของ **Gemini Antigravity** พร้อมรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline และ Antigravity Setup) ไว้ใน `antigravity/vendors/` เรียบร้อย ใช้ได้ครบทั้ง 10 คำสั่ง 39 โหมดกับทุกโปรเจกต์โดยไม่ต้องมี Claude Code CLI:
 
 ```bash
 git clone https://github.com/Micosz/skills.git

@@ -10,8 +10,7 @@ assert os.path.isdir("skills") and os.path.isdir(f"{DEST}/vendors"), "Run from r
 
 if os.path.exists(f"{DEST}/skills"):
     shutil.rmtree(f"{DEST}/skills")
-# wa-optimize relies on Claude Code skills, so it stays out of this bundle.
-shutil.copytree("skills", f"{DEST}/skills", ignore=shutil.ignore_patterns("wa-optimize"))
+shutil.copytree("skills", f"{DEST}/skills")
 
 mp_wanted = {
     "diagnosing-bugs", "pr", "wizard", "research", "prototype", "domain-modeling",
@@ -327,6 +326,7 @@ RT = {
     "wa-arch": ("ออกแบบโครงสร้างระบบ", "เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) และหาจุดที่โครงสร้างโค้ดควรปรับ"),
     "wa-ui": ("หน้าตาเว็บและภาพประกอบ", "ทำเว็บอลังการ 3D และ scroll animation (ค่าเริ่มต้น) หรือแบบเรียบ แก้ รื้อ ให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline)"),
     "wa-code": ("เขียนโค้ดและแก้บั๊ก", "เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก"),
+    "wa-optimize": ("ปรับโปรเจกต์", "ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว"),
     "wa-docs": ("เอกสาร", "รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน"),
     "wa-learn": ("เรียนรู้", "ให้ AI สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด"),
     "wa-setup": ("ตั้งค่าโปรเจกต์", "ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำการตั้งค่า Antigravity"),
@@ -349,6 +349,7 @@ for sk in RT:
         txt = txt.replace("${CLAUDE_SKILL_DIR}", sk_ref)
         txt = txt.replace("($ARGUMENTS)", "(ข้อความที่ผู้ใช้พิมพ์ต่อท้ายคำสั่ง)")
         txt = txt.replace("$ARGUMENTS", "ข้อความที่ผู้ใช้พิมพ์ต่อท้ายคำสั่ง")
+        txt = txt.replace("`hallmark:hallmark` หรือ `unslop:unslop`", "โหมด Hallmark หรือ Unslop")
         txt = re.sub(r" ?Use only when the user types this command\.?", "", txt)
         txt = txt.replace("ให้ Claude สอน", "ให้ AI สอน")
         open(m_fp, "w").write(txt)
@@ -364,6 +365,37 @@ def get_modes(r):
 
 for r, (t, w) in RT.items():
     ms = get_modes(r)
+    if not ms:
+        # Standalone skill (e.g. wa-optimize) written by hand in skills/<r>/SKILL.md
+        fp = f"{DEST}/skills/{r}/SKILL.md"
+        txt = open(fp).read()
+        txt = re.sub(
+            r'^(description:\s*)"([^"]+)"$',
+            lambda m: f'{m.group(1)}"{m.group(2)} Use when the user types `/{r}` or `{r}`."',
+            txt,
+            count=1,
+            flags=re.M,
+        )
+        txt = txt.replace("สิ่งที่ผู้ใช้พิมพ์มา: $ARGUMENTS", "สิ่งที่ผู้ใช้พิมพ์มา: ข้อความที่ผู้ใช้พิมพ์ต่อท้ายคำสั่ง")
+        txt = txt.replace("$ARGUMENTS", "ข้อความที่ผู้ใช้พิมพ์ต่อท้ายคำสั่ง")
+        txt = txt.replace(
+            "ถ้าไม่มีโค้ดหรือ git ให้ใช้ในที่นี้ ให้บอกผู้ใช้ว่าคำสั่งนี้ใช้ใน Claude Code",
+            "ถ้าไม่มีโค้ดหรือ git ใน workspace นี้ ให้บอกผู้ใช้ตรงๆ",
+        )
+        txt = txt.replace(
+            "ใช้ `claude-security` สแกนเฉพาะโฟลเดอร์เหล่านั้นแบบ low ทีละโฟลเดอร์ ถ้าไม่มีหรือรันไม่ได้ ให้อ่านไฟล์ในโฟลเดอร์นั้นเอง และบอกในสรุป",
+            f"ตรวจเฉพาะโฟลเดอร์เหล่านั้นแบบเจาะจงทีละโฟลเดอร์ (ใช้ SonarQube MCP ถ้าเปิดอยู่ หรืออ่านไฟล์ในโฟลเดอร์นั้นตามแนวทางใน `{PLUGIN_REF}/vendors/security-review/SKILL.md`) และบอกในสรุปว่าตรวจด้วยวิธีไหน",
+        )
+        txt = txt.replace(
+            "ถ้ามี `security-review` ให้ใช้เช็กว่าการแก้ไม่ได้สร้างช่องโหว่ใหม่",
+            f"ให้อ่านและทำตาม `{PLUGIN_REF}/vendors/security-review/SKILL.md` เพื่อเช็กว่าการแก้ไม่ได้สร้างช่องโหว่ใหม่",
+        )
+        txt = txt.replace(
+            "| `code-review` |",
+            f"| `code-review` (`{PLUGIN_REF}/vendors/mattpocock/code-review/SKILL.md`) |",
+        )
+        open(fp, "w").write(txt)
+        continue
     rows = "\n".join(f"| `{m}` | {o} | {d} |" for m, o, d in ms)
     trigger = (
         f"Use when the user types `/{r}` or `{r}`, or asks which `wa-` command/skill to use."
@@ -389,10 +421,16 @@ description: >-
 {rows}
 """)
 
+# Sync personal rules/micosz.md -> antigravity/rules/AGENTS.md (always-on plugin rule)
+if os.path.isfile("rules/micosz.md"):
+    os.makedirs(f"{DEST}/rules", exist_ok=True)
+    shutil.copy2("rules/micosz.md", f"{DEST}/rules/AGENTS.md")
+
+total_modes = sum(len(get_modes(r)) for r in RT)
 extra = open("tools/catalog_extra.md").read().rstrip()
 extra = extra.replace("Claude Code", "Gemini Antigravity").replace("ให้ Claude ", "ให้ AI ")
 top = "| คำสั่ง | ใช้ตอน |\n|---|---|\n" + "\n".join(f"| `/{r}` (หรือ `{r}`) | **{RT[r][0]}:** {RT[r][1]} |" for r in RT)
-sec = "\n".join(f"\n### /{r} = {RT[r][0]}\n\n| โหมด | ของ | ทำอะไร |\n|---|---|---|\n" + "\n".join(f"| `{m}` | {o} | {d} |" for m, o, d in get_modes(r)) for r in RT)
+sec = "\n".join(f"\n### /{r} = {RT[r][0]}\n\n| โหมด | ของ | ทำอะไร |\n|---|---|---|\n" + "\n".join(f"| `{m}` | {o} | {d} |" for m, o, d in get_modes(r)) for r in RT if get_modes(r))
 cat_body = (
     f"# รายการคำสั่ง wa- (สำหรับ Gemini Antigravity)\n\n"
     f"มีคำสั่ง {len(RT)} ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำในช่องแชตได้เลย เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ` หรือ `wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`\n\n"
@@ -403,9 +441,18 @@ cat_body = (
 open(f"{DEST}/skills/wa-help/modes/find-which-skill-to-use-my/CATALOG.md", "w").write(cat_body)
 open(f"{DEST}/README.md", "w").write(
     "# wa — Micosz's Skills Plugin for Gemini Antigravity\n\n"
-    "ชุดคำสั่ง `wa-` (和) ของ Micosz แปลงเป็น Native Global Plugin สำหรับ **Gemini Antigravity** "
-    "รวมทั้ง 9 คำสั่ง 39 โหมด และรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline, Antigravity Setup) ไว้ในตัวเรียบร้อย ไม่ต้องพึ่งพา Claude Code CLI\n\n"
+    "ชุดคำสั่ง `wa-` (和) และกฎส่วนตัว (`rules/AGENTS.md`) ของ Micosz แปลงเป็น Native Global Plugin สำหรับ **Gemini Antigravity** "
+    f"รวมทั้ง {len(RT)} คำสั่ง {total_modes} โหมด และรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline, Antigravity Setup) ไว้ในตัวเรียบร้อย ไม่ต้องพึ่งพา Claude Code CLI\n\n"
     "## ติดตั้ง\nรัน `./install-antigravity.sh` จาก root ของ repo นี้ ระบบจะคัดลอกปลั๊กอินไปไว้ที่ `~/.gemini/config/plugins/wa/` (Global ใช้ได้กับทุกโปรเจกต์)\n\n"
     + cat_body
 )
-print("built antigravity/:", len(RT), "commands,", sum(len(get_modes(r)) for r in RT), "modes")
+pj_path = f"{DEST}/plugin.json"
+pj = json.load(open(pj_path))
+pj["description"] = (
+    f"ชุดคำสั่ง wa- และกฎส่วนตัวของ Micosz สำหรับ Gemini Antigravity (คุยภาษาไทย ครบทั้ง {len(RT)} คำสั่ง {total_modes} โหมด): "
+    "ช่วยเหลือ ซักถาม วางแผน ออกแบบระบบ (EGM) ออกแบบ UI/3D/ภาพลายเส้น (Wow 3D, Hallmark, Unslop, Hairline) "
+    "เขียนโค้ด/แก้บั๊ก ปรับโปรเจกต์ให้เร็วและปลอดภัย (wa-optimize) ทำเอกสาร/รายงาน Word ไทย เรียนรู้ และตั้งค่าโปรเจกต์"
+)
+json.dump(pj, open(pj_path, "w"), indent=2, ensure_ascii=False)
+open(pj_path, "a").write("\n")
+print("built antigravity/:", len(RT), "commands,", total_modes, "modes, rules:", os.path.isfile(f"{DEST}/rules/AGENTS.md"))
