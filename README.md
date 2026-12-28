@@ -7,16 +7,22 @@ skill ของ Micosz สำหรับ Claude Code ทุกคำสั่�
 
 ## ติดตั้ง
 
-เครื่องใหม่ต้องมี Claude Code CLI และ `gh` ที่ล็อกอิน GitHub แล้ว (repo นี้เป็น private) จากนั้น:
+**ให้ AI ลงให้ (Mac และ Windows):** เปิด Claude Code ในเครื่องใหม่ แล้ววางข้อความนี้
 
-```bash
-gh repo clone Micosz/skills
-cd skills && ./install.sh
+```text
+ติดตั้ง https://github.com/Micosz/skills ให้หน่อย: clone ไปที่ ~/micosz-skills (ถ้ามีแล้วให้ git pull) อ่าน install.sh แล้วรันด้วย bash บน Windows ให้ใช้ Git Bash ถ้าขาด git หรือ claude CLI ให้บอกวิธีลงก่อน เสร็จแล้วตรวจว่ามี ~/.claude/micosz.md, บรรทัด @micosz.md ใน ~/.claude/CLAUDE.md และ ~/.claude/skills/wa-help แล้วรายงานว่ามีอะไรลงไม่สำเร็จ
 ```
 
-หรือบอก Claude Code ในเครื่องนั้นว่า "clone Micosz/skills แล้วรัน install.sh ให้หน่อย"
+**ลงเอง:** ต้องมี Git และ Claude Code CLI (Windows รันใน Git Bash)
 
-`install.sh` จะติดตั้ง plugin ต้นทาง (Matt Pocock, Ponytail, Unslop, EGM, Hallmark, Claude Code Setup) และคัดลอกคำสั่ง `wa-` ไปไว้ที่ `~/.claude/skills` รันซ้ำได้ ใช้ตอนอัปเดตด้วย
+```bash
+git clone https://github.com/Micosz/skills.git ~/micosz-skills
+bash ~/micosz-skills/install.sh
+```
+
+`install.sh` จะติดตั้ง plugin ต้นทาง (Matt Pocock, Ponytail, Unslop, EGM, Hallmark, Claude Code Setup) คัดลอกคำสั่ง `wa-` ไปไว้ที่ `~/.claude/skills` และติดตั้งกฎส่วนตัวจาก `rules/micosz.md` โดยไม่ทับ `CLAUDE.md` เดิม รันซ้ำได้ ใช้ตอนอัปเดตด้วย
+
+**แก้กฎแล้ว:** แก้ `rules/micosz.md` แล้ว push จากนั้นให้แต่ละเครื่อง `git pull` และรัน `install.sh` ใหม่ repo นี้เป็น public ห้ามใส่ token รหัสผ่าน หรือข้อมูลส่วนตัว
 
 **แก้ skill แล้ว:** แก้ไฟล์ `MODE.md` ในโหมดที่ต้องการ แล้วรัน `python3 tools/build.py && python3 tools/build_antigravity.py` เพื่อสร้างตารางโหมด รายการคำสั่ง โฟลเดอร์ `antigravity/` และ README ใหม่ แล้วรัน `./install.sh` (สำหรับ Claude Code) หรือ `./install-antigravity.sh` (สำหรับ Gemini Antigravity)
 

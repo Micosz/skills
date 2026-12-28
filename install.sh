@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install Micosz's wa- skills and the plugins they use into this computer's Claude Code.
+# Install Micosz's rules, wa- skills and the plugins they use into this computer's Claude Code.
 # Safe to run again: it skips what is already there and refreshes the wa- skills.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -13,7 +13,7 @@ done
 
 echo "== ติดตั้ง plugin"
 for p in mattpocock-skills@mattpocock ponytail@ponytail unslop@heydamir egm@egm hallmark@hallmark; do
-  claude plugin install "$p" 2>&1 | tail -1
+  claude plugin install "$p" 2>&1 | tail -1 || echo "  ! ติดตั้ง $p ไม่ได้"
 done
 claude plugin install claude-code-setup@anthropic-plugin-directory 2>/dev/null | tail -1 \
   || claude plugin install claude-code-setup@claude-plugins-official 2>&1 | tail -1 \
@@ -24,6 +24,12 @@ mkdir -p "$HOME/.claude/skills"
 rm -rf "$HOME/.claude/skills"/wa-*
 cp -R "$HERE"/skills/wa-* "$HOME/.claude/skills/"
 ls "$HOME/.claude/skills" | grep '^wa-' | sed 's/^/  \//'
+
+echo "== ติดตั้งกฎส่วนตัวที่ ~/.claude/micosz.md"
+cp "$HERE/rules/micosz.md" "$HOME/.claude/micosz.md"
+# Import from CLAUDE.md instead of replacing it, so this computer's own rules stay.
+grep -qF '@micosz.md' "$HOME/.claude/CLAUDE.md" 2>/dev/null || printf '\n@micosz.md\n' >> "$HOME/.claude/CLAUDE.md"
+echo "  ✓ CLAUDE.md เรียกใช้ micosz.md แล้ว"
 
 echo
 echo "เสร็จแล้ว เปิด session ใหม่ใน Claude Code แล้วพิมพ์ /wa-help"
