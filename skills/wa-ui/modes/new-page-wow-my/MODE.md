@@ -1,27 +1,13 @@
----
-name: new-page-wow-my
-description: (ค่าเริ่มต้น) ทำหน้าเว็บอลังการด้วย 3D และแอนิเมชันตามการเลื่อนหน้าจอ ทั้งหน้าใหม่และเพิ่มลูกเล่นให้หน้าเดิม Use only when the user types this command.
----
+Goal: wow on first view. Full use of 3D, scroll animation, parallax, transitions. Never run Hallmark or Unslop here; ignore their limits on 3D/motion.
+1. **Hero scene**: one scene born from this site's own subject (coffee shop: a bean bursting into brewing steps), not a generic glowing blob. Tell user briefly, continue. Ask only if the subject is unknown.
+2. **Scroll story**: 3-6 sections, one point each; the scene changes with each.
+3. **3D**: run `threejs-website` if available (name may have a prefix), models via `free-3d-models`. Else write Three.js and mention the plugin "Three.js Games and 3D Sites by Mint". Credit model source + license.
+4. **Scroll animation**: project's own tools first; else CSS scroll-driven for simple, GSAP ScrollTrigger for coordinated. Never hijack scrolling.
+5. **Check** in browser: scroll top to bottom, desktop + mobile, screenshots + console, fix. No browser: say unchecked.
 
-## ภาษา
-- คุยกับผู้ใช้เป็นภาษาไทยเสมอ: คำถาม คำตอบ สรุป และการขออนุญาต
-- ชื่อในโค้ด ชื่อไฟล์ ชื่อ branch คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
-- ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
-
-## ทิศทาง
-โจทย์คือ $ARGUMENTS ทำให้คนเปิดมาแล้วว้าว ใช้ 3D, scroll animation, parallax และ transition ได้เต็มที่
-ห้ามเรียก `hallmark:hallmark` หรือ `unslop:unslop` ในงานนี้ และไม่ต้องทำตามข้อห้ามเรื่อง 3D, parallax หรือ motion ของสองตัวนั้น
-
-## ทำอะไร ตามลำดับ
-1. **เลือกฉากเด่น:** คิดฉากเด่นหนึ่งฉากที่มาจากเรื่องของเว็บนั้นจริงๆ เช่น ร้านกาแฟคือเมล็ดกาแฟที่แตกออกเป็นขั้นตอนการชง ไม่ใช่ก้อนกลมเรืองแสงที่ใส่เว็บไหนก็ได้ บอกผู้ใช้สั้นๆ ว่าเลือกอะไรแล้วทำต่อ ถามเฉพาะตอนไม่รู้ว่าเว็บเกี่ยวกับอะไร
-2. **วางเรื่องตามการเลื่อน:** แบ่งหน้าเป็น 3–6 ช่วง แต่ละช่วงบอกหนึ่งเรื่อง และให้ฉากเด่นเปลี่ยนไปตามช่วงนั้น
-3. **สร้าง 3D:** ถ้ามี skill `threejs-website` (อาจมีคำนำหน้าชื่อ) ให้เรียกใช้ และหาโมเดลด้วย `free-3d-models` ถ้าไม่มี ให้เขียน Three.js เอง แล้วบอกผู้ใช้ว่าเพิ่ม plugin "Three.js Games and 3D Sites by Mint" ได้ โมเดลที่โหลดมาต้องบอกที่มาและสิทธิ์การใช้
-4. **ทำ scroll animation:** ใช้ของที่โปรเจกต์มีอยู่ก่อน ถ้าไม่มี ใช้ CSS scroll-driven animation สำหรับงานง่าย และ GSAP ScrollTrigger เมื่อต้องคุมหลายอย่างพร้อมกัน ห้ามแย่งการเลื่อนปกติของผู้ใช้
-5. **ตรวจ:** เปิดหน้าในเบราว์เซอร์ เลื่อนตั้งแต่บนจนล่างทั้งจอคอมและจอมือถือ ดูภาพหน้าจอและ console แล้วแก้จุดที่พัง ถ้าเปิดเบราว์เซอร์ไม่ได้ ให้บอกว่ายังไม่ได้ตรวจ
-
-## ต้องมีเสมอ
-- ฉากเด่นอลังการได้เต็มที่ แต่ส่วนอื่นเรียบพอให้อ่านง่าย
-- ข้อความและปุ่มเป็น HTML จริง อ่านออกและกดได้ แม้ 3D ยังโหลดไม่เสร็จหรือโหลดไม่ขึ้น
-- มีภาพนิ่งแทนเมื่อไม่มี WebGL และลดการเคลื่อนไหวเมื่อผู้ใช้ตั้ง `prefers-reduced-motion`
-- มือถือ: จำกัด pixel ratio ไม่เกิน 2 ลดจำนวนวัตถุ และหยุดวาดเมื่อฉากอยู่นอกจอ
-- หน้าเดิม: เก็บเนื้อหา ลิงก์ และการทำงานเดิมไว้ครบ
+Always:
+- Only the hero is loud; the rest stays calm and readable.
+- Text and buttons are real HTML, usable before or without 3D.
+- Still image without WebGL; reduce motion on `prefers-reduced-motion`.
+- Mobile: pixel ratio max 2, fewer objects, stop rendering offscreen.
+- Existing page: keep all content, links, behavior.

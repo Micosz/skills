@@ -1,27 +1,24 @@
 ---
 name: wa-plan
 description: >-
-  วางแผนครบสาย: ซักถาม แล้วเขียน spec แตกเป็น issue, ค้นคว้าก่อนวางแผน, ทำต้นแบบลองไอเดีย, คัดแยก issue บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use when the user types `/wa-plan` or `wa-plan`.
+  Plan features: interview, spec, issues; research first, prototype, triage, split big projects. Use when the user types `/wa-plan` or `wa-plan`.
 ---
+Talk to user in simple Thai; specs, issues, PR text, reports, docs too. Code, files, branches, commands, tech terms: English.
 
-## ภาษา
-- คุยกับผู้ใช้เป็นภาษาไทยเสมอ: คำถาม คำตอบ สรุป และการขออนุญาต
-- งานที่เขียนให้ผู้ใช้อ่านเป็นภาษาไทย: spec, issue, คำอธิบาย PR, รายงาน, เอกสารออกแบบ
-- ชื่อในโค้ด ชื่อไฟล์ ชื่อ branch คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
-- ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
+## Pick mode
+- Named, clear, or only one: say which + why in one line, continue.
+- Unclear or no request: offer 2-4 modes, ask.
+- Read `~/.gemini/config/plugins/wa/skills/wa-plan/modes/<mode>/MODE.md`, follow it fully with the user's request.
 
-## เลือกโหมด
-1. อ่านสิ่งที่ผู้ใช้พิมพ์ตามหลังคำสั่ง `wa-plan` (หรือ `/wa-plan`) แล้วเลือกโหมดที่ตรงที่สุดจากตารางข้างล่าง
-2. ถ้าชัดว่าโหมดไหน (หรือมีโหมดเดียว) ให้บอกผู้ใช้หนึ่งบรรทัดว่าใช้โหมดอะไรเพราะอะไร แล้วทำต่อเลย
-3. ถ้าไม่ชัด หรือผู้ใช้ไม่ได้พิมพ์อะไรต่อท้าย ให้แสดงตัวเลือก 2–4 โหมดที่น่าจะใช่ (อธิบายภาษาไทยสั้นๆ) แล้วถามว่าจะเอาอันไหน
-4. ผู้ใช้พิมพ์ชื่อโหมดมาตรงๆ ได้ เช่น `/wa-plan feature-to-spec-and-issues-matt ...` หรือ `wa-plan feature-to-spec-and-issues-matt ...`
-5. พอเลือกโหมดได้แล้ว ให้อ่านไฟล์ `~/.gemini/config/plugins/wa/skills/wa-plan/modes/<โหมด>/MODE.md` (อยู่ในโฟลเดอร์ `modes/<โหมด>/MODE.md` ข้างไฟล์ `SKILL.md` นี้) แล้วทำตามทั้งหมด โดยส่งสิ่งที่ผู้ใช้ขอไปให้โหมดนั้น
+- `feature-to-spec-and-issues-matt`: default for a feature: interview, spec, issues
+- `sort-new-issues-matt`: triage incoming issues, split into tickets
+- `spec-issues-plus-glossary-matt`: same as feature + glossary and ADRs
+- `split-big-project-matt`: too big for one session: decision map, then issues
+- `topic-then-spec-matt`: unfamiliar topic: research, interview, spec
+- `try-idea-prototype-matt`: unsure design: interview, throwaway prototype
 
-| โหมด | ของ | ทำอะไร |
-|---|---|---|
-| `feature-to-spec-and-issues-matt` | Matt Pocock | วางแผนฟีเจอร์ใหม่ครบสาย: ซักถามจนชัด → เขียน spec (เอกสารบอกว่าต้องสร้างอะไร) → แตกเป็น issue (งานย่อยบน GitHub ที่ติดตามได้) |
-| `sort-new-issues-matt` | Matt Pocock | คัดแยก issue ที่เข้ามาใหม่ (triage) ว่าจะทำ ไม่ทำ หรือต้องถามเพิ่ม แล้วแตกตัวที่รับทำเป็นงานย่อย |
-| `spec-issues-plus-glossary-matt` | Matt Pocock | เหมือนตัววางแผนฟีเจอร์ แต่ระหว่างซักถามจะจดศัพท์ของโปรเจกต์ลง GLOSSARY.md (อภิธานศัพท์) และบันทึกการตัดสินใจสำคัญเป็น ADR (Architecture Decision Record = บันทึกว่าเลือกอะไรเพราะอะไร) |
-| `split-big-project-matt` | Matt Pocock | งานใหญ่ที่ต้องทำหลายวันหรือหลาย session: วาดแผนที่ว่ามีเรื่องอะไรต้องตัดสินใจบ้าง แล้วแตกเป็น issue |
-| `topic-then-spec-matt` | Matt Pocock | ค้นข้อมูลจากแหล่งที่เชื่อถือได้พร้อมอ้างอิง → ซักถามเรื่องแผน → เขียน spec (เอกสารบอกว่าต้องสร้างอะไร) |
-| `try-idea-prototype-matt` | Matt Pocock | ซักถามเรื่องที่ยังตัดสินใจเรื่องดีไซน์ไม่ได้ แล้วทำต้นแบบทิ้งได้ (prototype) มาลองดูก่อน |
+## In mode files
+- Paths are relative to the file naming them.
+- "Run `<path>`" = read it and follow it fully; never call it by name. "Run `<skill>`" = call that skill. Missing: say so.
+- Numbered `Run` steps: after each, short summary, ask before the next.
+- Subagents: `invoke_subagent`, `TypeName: "self"` (`"research"` for read-only).

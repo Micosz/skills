@@ -1,12 +1,6 @@
----
-name: review-end-to-end-my
-description: รีวิวแผน spec, PR, diff หรือโค้ดแบบ Scrutinize ตรวจความจำเป็นและไล่พฤติกรรมจริงพร้อมหลักฐาน
----
-
-เมื่อขอรีวิว ให้ตรวจแบบอ่านอย่างเดียว ห้ามสร้าง branch แก้ไฟล์ commit หรือเปิด PR ในขั้นนี้ เมื่อใช้ในงานเขียนโค้ด ส่งผลกลับให้ขั้น implement แก้และตรวจซ้ำตามขอบเขตเดิม
-
-1. ระบุเป้าหมายและฐานเปรียบเทียบจากคำขอ issue หรือ spec ตรวจ diff รวมไฟล์ใหม่ที่เกี่ยวข้อง สำหรับแผนให้เทียบกับระบบปัจจุบัน ถ้าเป้าหมายขาดสาระสำคัญให้ถามเจาะจง
-2. ตรวจว่าปัญหาเกิดจริงไหม มีของเดิมหรือการแก้ที่เล็กกว่าแต่ได้ผลครบไหม บอกทางเลือกพร้อมข้อแลกเปลี่ยนหากพบ
-3. ตามแต่ละพฤติกรรมจากจุดเข้า ผ่านผู้เรียก เงื่อนไข การเปลี่ยนสถานะ ไปจนถึงผลลัพธ์หรือผลข้างเคียง รวมโค้ดเดิมรอบ diff ตรวจสัญญากับผู้เรียกและกฎของโปรเจกต์
-4. ลองหากรณีหักล้าง เช่น ข้อมูลว่าง เรียกซ้ำ ทำงานพร้อมกันหรือล้มเหลวกลางทางตามความเสี่ยง ตรวจว่าเทสต์ผ่านเส้นทางจริงหรือ mock ข้ามจุดเสีย แยกสิ่งที่อ่านพบกับสิ่งที่รันทดสอบแล้ว
-5. รายงานภาษาไทยเรียงตามความรุนแรง ระบุไฟล์และบรรทัดหรือหัวข้อแผน เงื่อนไขที่เกิด ผลกระทบ หลักฐาน และวิธีแก้เล็กที่สุด ถ้าไม่พบปัญหาให้ระบุสิ่งที่ตรวจและข้อจำกัด สรุปว่าพร้อมส่ง ควรแก้ก่อน ควรออกแบบใหม่ หรือควรยกเลิก พร้อมเหตุผลหลัก
+Read-only: no branch, edit, commit or PR here. Inside a coding flow, hand findings back to implement to fix, then recheck same scope.
+1. Get goal and base from request/issue/spec. Diff includes related new files. Plan: compare with current system. Goal missing something essential: ask precisely.
+2. Is the problem real? Existing code or a smaller complete fix? Give alternatives + trade-offs.
+3. Trace each behavior: entry, callers, conditions, state changes, result/side effects, including old code around the diff. Check caller contracts and project rules.
+4. Try to break it by risk: empty, repeated, concurrent, fails midway. Do tests hit the real path or mock past the fault? Separate read from run.
+5. Report by severity: file:line or plan section, trigger, impact, evidence, smallest fix. Nothing found: say what was checked and limits. Verdict + main reason: ship / fix first / redesign / drop.

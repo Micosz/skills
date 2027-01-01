@@ -1,137 +1,74 @@
 ---
-name: "wa-optimize"
-description: "ปรับโปรเจกต์ในคำสั่งเดียว: ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียวว่าจะทำอะไรบ้าง"
+name: wa-optimize
+description: >-
+  Optimize a project: faster/smaller, remove dead code, security check of risky folders, tidy folders. Analyzes, asks once, then does it.
 ---
+Talk and write PR text/reports in simple Thai; code, files, branches, commands, tech terms in English.
+Survey -> ask once -> do only what was chosen -> check -> report. No code or git here: say to use Claude Code.
 
-## ภาษา
-- คุยกับผู้ใช้เป็นภาษาไทยเสมอ: คำถาม คำตอบ สรุป และการขออนุญาต
-- คำอธิบาย PR และรายงานเป็นภาษาไทย
-- ชื่อในโค้ด ชื่อไฟล์ ชื่อ branch คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
+## 1. Survey, no edits
+Structure, language, framework, project rules, build/test commands. List features that must survive; check the build passes; note uncommitted work. Look for signs of A-C; score risky folders (3B).
 
-## ลำดับงาน
+## 2. Ask once
+One multi-select message. Each option: recommended or not, short reason from this project, quota low/high.
+- **A. Faster/smaller**: slow spots, memory, unused code
+- **B. Security of risky folders**: name them + why
+- **C. Tidy folders/files**: scattered, duplicate, hard to find; outline moves
 
-สำรวจ → ถามครั้งเดียว → ทำเฉพาะที่เลือก → ตรวจ → สรุป
+Same message: fitting helper skills that exist here (names may have a prefix): `wa-arch` (before; tangled code, huge files), `ponytail-mode` (during; least code), `simplify` (after; many edits, duplicates), `run` (check; app runs here), `code-review` (check; critical parts, few tests).
+- User already said what: preselect it, ask only the unclear.
+- "Just do it" or away: recommended low-quota items only; never move files.
+- Ask again only if a feature would be lost, quota exceeds the estimate, unsure deletions, or overwriting an installed app.
 
-สิ่งที่ผู้ใช้พิมพ์มา: $ARGUMENTS
+## 3. Do
+Order C, A, B. Always:
+- Code may be rewritten or deleted; features, looks, animations all stay.
+- Separate branch, project's + user's git rules, never touch uncommitted work.
+- One commit per topic; build + test after each.
+- Forks: only edit the project's own parts, keep folder layout.
+- Nothing worth fixing: say so.
 
-ถ้าไม่มีโค้ดหรือ git ให้ใช้ในที่นี้ ให้บอกผู้ใช้ว่าคำสั่งนี้ใช้ใน Claude Code
+### A. Faster/smaller
+Measure first, several runs, in a test copy, note the method: memory, CPU idle/active, startup, build size. Highest gain first:
+- work nobody sees (rendering/animating while hidden or minimized)
+- full redraw for a small change
+- child processes, timers, listeners, connections never closed
+- oversized images, endless caches
+- polling where events exist
+- unused files, code, images, packages: search everywhere incl. string and config names before deleting
+- duplicates that truly get shorter and clearer merged
 
-## 1. สำรวจแบบเร็ว ยังไม่แก้อะไร
+No gain and not simpler: revert.
 
-- อ่านโครงสร้าง ภาษา framework กติกาของโปรเจกต์ คำสั่ง build และเทสต์
-- จดฟังก์ชันที่ต้องอยู่ครบ เช็กว่า build ผ่าน และดูว่ามีงานค้างที่ยังไม่ commit ไหม
-- หาสัญญาณคร่าว ๆ ของแต่ละงานในตารางข้อ 2
-- ให้คะแนนโฟลเดอร์ที่เสี่ยงด้านความปลอดภัยตามข้อ 3B
+### B. Security
+Risk signs: reachable server/port; login, permission, tokens; external files/data; commands, files, links or DB fed by input; updaters that install.
+1. Pick 1-3 riskiest folders, as narrow as possible.
+2. Run `claude-security` on each, level low. Unavailable: read the files yourself, say so in the report.
+3. Whole project: leaked secrets, vulnerable packages (`npm audit` or equivalent).
+4. Fix confirmed issues.
 
-## 2. ถามครั้งเดียว
+Never without asking: whole-project scan, higher level, over 3 folders, `attack-surface-analysis`. Public repo: no unfixed vulnerability details on GitHub, tell the user directly.
 
-ถามรวมในข้อความเดียว ให้เลือกได้หลายข้อ แต่ละข้อบอกว่าแนะนำหรือไม่ เหตุผลสั้น ๆ จากสิ่งที่เจอในโปรเจกต์นี้ และกินโควตาน้อยหรือมาก
+### C. Tidy
+Priority: project rules > framework/build needs > language convention > general. Read official docs for the version in use first:
+- React: by feature or type, max 3-4 levels https://legacy.reactjs.org/docs/faq-structure.html
+- Next.js: https://nextjs.org/docs/app/getting-started/project-structure
+- Python: `src/` or flat https://packaging.python.org/discussions/src-layout-vs-flat-layout/
+- Go: start small, `internal/`, `cmd/` for several programs https://go.dev/doc/modules/layout
+- Maven: https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html
+- Others: search official docs
 
-| งาน | แนะนำเมื่อ |
-|---|---|
-| A. เร็วขึ้นและเล็กลง | มีจุดที่ช้า กินแรม หรือโค้ดที่ไม่มีใครใช้ |
-| B. ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง | มีโฟลเดอร์ที่เสี่ยง บอกชื่อโฟลเดอร์ที่จะตรวจและเหตุผลด้วย |
-| C. จัดโฟลเดอร์และไฟล์ | ไฟล์กระจัดกระจาย ซ้ำ หรือหายาก บอกคร่าว ๆ ว่าจะย้ายอะไร |
+General: files edited together stay close; small = flat, many features = by feature; one style; root only README, LICENSE, config, required files; no empty or `misc` folders; no build output, cache, logs, real `.env` in git.
+1. Show before/after tree + moves/deletes. **Always wait for OK.**
+2. `git mv` in groups, commits separate from code edits.
+3. Fix every old path (imports, project files, config, scripts, CI, README), search for leftovers.
+4. Short tree in README.
 
-ในคำถามเดียวกัน ให้เลือก skill เสริมที่เหมาะด้วย เสนอเฉพาะตัวที่มีให้ใช้จริง ชื่ออาจมีคำนำหน้า เช่น `anthropic-skills:`
+Real secret in git: tell user to rotate it; history keeps it.
 
-| Skill | ใช้ตอนไหน | เหมาะเมื่อ |
-|---|---|---|
-| `wa-arch` | ก่อนแก้ | โครงสร้างโค้ดพันกันหรือไฟล์ใหญ่มาก |
-| `ponytail-mode` | ตอนแก้ | อยากให้โค้ดน้อยที่สุด |
-| `simplify` | หลังแก้ | แก้หลายจุดหรือมีโค้ดซ้ำ |
-| `run` | ตอนตรวจ | เปิดแอปบนเครื่องนี้ได้ |
-| `code-review` | ตอนตรวจ | แก้ส่วนสำคัญหรือเทสต์มีน้อย |
+## 4. Check
+Build, tests, chosen skills; fix real problems. `security-review` if available (covers only the diff, doesn't replace B). A: remeasure the same way. Walk the feature list in the real app where possible.
 
-- ถ้าผู้ใช้ระบุมาแล้วว่าอยากทำอะไร ให้ติ๊กข้อนั้นไว้และถามเฉพาะส่วนที่ยังไม่ชัด
-- ถ้าผู้ใช้สั่งให้ทำไปเลยหรือไม่อยู่ตอบ ให้ทำข้อที่แนะนำและกินโควตาน้อย แต่ห้ามย้ายหรือจัดไฟล์
-- หลังจากนี้ถามอีกเฉพาะตอนฟีเจอร์จะหาย ต้องใช้โควตามากกว่าที่บอกไว้ ต้องลบไฟล์ที่ไม่แน่ใจ หรือต้องติดตั้งทับแอปที่ใช้อยู่
-
-## 3. ทำเฉพาะงานที่เลือก
-
-ถ้าเลือกหลายงาน ให้ทำ C ก่อน แล้ว A แล้ว B
-
-กติกาทุกงาน:
-- โค้ดเก่าเขียนใหม่หรือลบได้ แต่ฟังก์ชัน หน้าตา และแอนิเมชันต้องอยู่ครบ
-- ทำใน branch แยก ทำตามกติกา git ของโปรเจกต์และของผู้ใช้ ห้ามแตะงานค้างที่ยังไม่ commit
-- แยก commit ตามเรื่อง แล้ว build และรันเทสต์หลังแต่ละเรื่อง
-- โค้ดที่ fork มาจากคนอื่น ให้แก้เฉพาะส่วนที่โปรเจกต์นี้เขียนเอง และคงโครงโฟลเดอร์เดิม
-- ไม่เจออะไรที่คุ้มแก้ ให้บอกตรง ๆ
-
-### A. เร็วขึ้นและเล็กลง
-
-วัดก่อนแก้เสมอ เลือกค่าที่ตรงกับโปรเจกต์ เช่น แรม, CPU ตอนว่างและตอนใช้งาน, เวลาเปิด, ขนาดไฟล์ที่ build จดวิธีวัดไว้และวัดหลายรอบ วัดในสำเนาทดลอง ไม่รบกวนตัวที่ผู้ใช้เปิดอยู่
-
-หาจากจุดที่ได้ผลมากก่อน:
-- งานที่ทำตอนไม่มีใครเห็น เช่น วาดภาพหรือเล่นแอนิเมชันขณะหน้าต่างพับหรือซ่อน
-- วาดใหม่ทั้งหน้าทั้งที่เปลี่ยนแค่จุดเดียว
-- โปรแกรมลูก, timer, listener หรือ connection ที่เปิดแล้วไม่เคยปิด
-- รูปใหญ่เกินขนาดที่แสดง และ cache ที่โตไม่หยุด
-- ถามข้อมูลซ้ำ ๆ ทั้งที่รองรับการแจ้งเตือนได้
-- ไฟล์ โค้ด รูป และแพ็กเกจที่ไม่มีใครเรียก ค้นทั้งโปรเจกต์ก่อนลบ รวมถึงชื่อที่เรียกผ่านข้อความและ config
-- โค้ดซ้ำที่รวมกันแล้วสั้นและอ่านง่ายขึ้นจริง
-
-ถ้าวัดแล้วไม่ดีขึ้นและโค้ดไม่ได้ง่ายขึ้น ให้ย้อนกลับ
-
-### B. ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง
-
-ให้คะแนนโฟลเดอร์จากจุดเสี่ยงนี้:
-- server หรือพอร์ตที่เครื่องอื่นเข้าถึงได้
-- ล็อกอิน การขออนุญาต และ token
-- รับไฟล์หรือข้อมูลจากภายนอก
-- รันคำสั่ง เปิดไฟล์ เปิดลิงก์ หรือต่อฐานข้อมูลด้วยข้อมูลที่รับมา
-- ตัวอัปเดตที่โหลดโปรแกรมมาติดตั้ง
-
-แล้วทำตามนี้:
-1. เลือก 1 ถึง 3 โฟลเดอร์ที่เสี่ยงที่สุด ให้แคบที่สุดที่ยังครอบคลุม
-2. ใช้ `claude-security` สแกนเฉพาะโฟลเดอร์เหล่านั้นแบบ low ทีละโฟลเดอร์ ถ้าไม่มีหรือรันไม่ได้ ให้อ่านไฟล์ในโฟลเดอร์นั้นเอง และบอกในสรุป
-3. ทั้งโปรเจกต์ ให้หารหัสหรือ token ที่หลุดในโค้ด และตรวจแพ็กเกจที่มีช่องโหว่ด้วยคำสั่งของตัวจัดการแพ็กเกจ เช่น `npm audit`
-4. แก้จุดที่ยืนยันแล้ว
-
-ห้ามสแกนทั้งโปรเจกต์ เพิ่มระดับ เพิ่มเกิน 3 โฟลเดอร์ หรือใช้ `attack-surface-analysis` โดยไม่ได้ถาม เพราะรันนานและใช้โควตามาก
-
-ถ้า repo เป็น public อย่าเขียนรายละเอียดช่องโหว่ที่ยังไม่ได้แก้ลง GitHub ให้บอกผู้ใช้โดยตรง
-
-### C. จัดโฟลเดอร์และไฟล์
-
-ไม่มีมาตรฐานเดียวที่ใช้กับทุกโปรเจกต์ ให้ยึดตามลำดับ: กติกาที่โปรเจกต์มีอยู่ → โครงที่ framework หรือเครื่องมือ build ต้องใช้ → แนวทางของภาษานั้น → หลักทั่วไป
-
-เปิดเอกสารทางการของรุ่นที่ใช้ก่อนเสนอ:
-- React: ไม่บังคับ จัดตามฟีเจอร์หรือชนิดไฟล์ก็ได้ ซ้อนไม่เกิน 3 ถึง 4 ชั้น https://legacy.reactjs.org/docs/faq-structure.html
-- Next.js: `app` หรือ `pages` สำหรับ route, `public` สำหรับไฟล์ static, `src` ใส่หรือไม่ก็ได้ https://nextjs.org/docs/app/getting-started/project-structure
-- Python: เลือกระหว่างแบบ `src/` กับแบบ flat https://packaging.python.org/discussions/src-layout-vs-flat-layout/
-- Go: เริ่มจากโครงเล็ก ใช้ `internal/` และใช้ `cmd/` เมื่อมีหลายโปรแกรม https://go.dev/doc/modules/layout
-- Java ที่ใช้ Maven: https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html
-- ภาษาอื่น เช่น .NET หรือ Swift: ค้นเอกสารทางการตอนใช้งาน
-
-หลักทั่วไป:
-- ไฟล์ที่มักแก้พร้อมกันให้อยู่ใกล้กัน โปรเจกต์เล็กใช้โครงเรียบ ๆ โปรเจกต์ที่มีหลายฟีเจอร์ให้แยกตามฟีเจอร์
-- เลือกแบบเดียวแล้วใช้ให้เหมือนกันทั้งโปรเจกต์
-- root เหลือเฉพาะ README, LICENSE, config และไฟล์ที่เครื่องมือต้องหาเจอตรงนั้น
-- ไม่สร้างโฟลเดอร์ว่างเผื่ออนาคตหรือโฟลเดอร์กว้าง ๆ อย่าง `misc`
-- ไฟล์ที่ build สร้าง, cache, log และ `.env` ที่มีรหัสจริง ไม่ควรอยู่ใน git
-
-วิธีทำ:
-1. แสดงโครงก่อนและหลัง พร้อมรายการไฟล์ที่จะย้ายและลบ แล้วรอให้ผู้ใช้ตกลง ข้อนี้ต้องถามเสมอ
-2. ย้ายทีละกลุ่มด้วย `git mv` แยก commit ออกจากการแก้โค้ด
-3. แก้ทุกที่ที่อ้าง path เดิม เช่น import, ไฟล์โปรเจกต์, config, สคริปต์, CI และลิงก์ใน README แล้วค้นหา path เก่าที่ยังเหลือ
-4. เพิ่มโครงโฟลเดอร์สั้น ๆ ใน README
-
-ถ้าเจอรหัสจริงใน git ให้บอกผู้ใช้ว่าต้องเปลี่ยนรหัส เพราะลบไฟล์แล้วก็ยังอยู่ในประวัติ
-
-## 4. ตรวจ
-
-- build เทสต์ และเรียก skill ที่ผู้ใช้เลือกไว้ แล้วแก้ปัญหาจริงที่เจอ
-- ถ้ามี `security-review` ให้ใช้เช็กว่าการแก้ไม่ได้สร้างช่องโหว่ใหม่ ตัวนี้ดูแค่ส่วนที่แก้ จึงใช้แทนงาน B ไม่ได้
-- ถ้าทำงาน A ให้วัดซ้ำด้วยวิธีเดิม
-- ไล่รายการฟังก์ชันจากข้อ 1 ในแอปจริงเท่าที่ทำได้
-
-## 5. สรุป
-
-เปิด PR แล้วสรุปสั้น ๆ:
-- ตัวเลขก่อนและหลัง เฉพาะค่าที่วัดจริง
-- สิ่งที่เปลี่ยน แยกตามงานที่เลือก
-- โฟลเดอร์ที่ตรวจความปลอดภัยแล้ว และส่วนที่ยังไม่ได้ตรวจ
-- skill ที่ใช้ สิ่งที่ยังไม่ได้ทดสอบ และจุดที่พบแต่ยังไม่แก้
-
-ถามก่อนติดตั้งทับหรือปิดแอปที่ผู้ใช้เปิดอยู่ เว้นแต่ผู้ใช้สั่งไว้แล้ว และเก็บตัวเก่าไว้จนผู้ใช้ยืนยันว่าใช้ได้
+## 5. Report
+Open PR, then short: measured before/after only; changes per task; folders security-checked and not; skills used, untested, found but unfixed.
+Ask before overwriting or closing the user's running app unless told; keep the old one until they confirm.

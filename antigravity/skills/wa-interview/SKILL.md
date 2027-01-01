@@ -1,29 +1,25 @@
 ---
 name: wa-interview
 description: >-
-  คุยอย่างเดียว: ให้ AI ซักถามเราจนเรื่องชัด ไม่เขียน spec ไม่สร้าง issue ไม่แก้โค้ด บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use when the user types `/wa-interview` or `wa-interview`.
+  Talk only: interview the user until an idea is clear. No spec, issues or code. Use when the user types `/wa-interview` or `wa-interview`.
 ---
+Talk to user in simple Thai; specs, issues, PR text, reports, docs too. Code, files, branches, commands, tech terms: English.
 
-## ภาษา
-- คุยกับผู้ใช้เป็นภาษาไทยเสมอ: คำถาม คำตอบ สรุป และการขออนุญาต
-- งานที่เขียนให้ผู้ใช้อ่านเป็นภาษาไทย: spec, issue, คำอธิบาย PR, รายงาน, เอกสารออกแบบ
-- ชื่อในโค้ด ชื่อไฟล์ ชื่อ branch คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
-- ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
+- Talk only: no code, spec or issues. Allowed files: glossary/ADRs in `with-glossary-matt`, the questionnaire.
+- End: summarize decisions; to continue, suggest `/wa-plan`.
+- No mode given: `until-plan-clear-matt`.
 
-## กฎของคำสั่งนี้
-- แค่คุย ห้ามแก้โค้ด ห้ามเขียน spec ห้ามสร้าง issue (ยกเว้นโหมด `with-glossary-matt` ที่จดศัพท์ลง GLOSSARY.md และ ADR ได้ และโหมดแบบสอบถามที่สร้างไฟล์แบบสอบถามได้)
-- คุยจบแล้ว ให้สรุปสิ่งที่ตกลงกันได้ แล้วบอกว่าถ้าจะทำต่อ ใช้ `/wa-plan` ได้
-- ถ้าผู้ใช้ไม่ได้ระบุโหมด ใช้ `until-plan-clear-matt` เป็นค่าเริ่มต้น
+## Pick mode
+- Named, clear, or only one: say which + why in one line, continue.
+- Unclear or no request: offer 2-4 modes, ask.
+- Read `~/.gemini/config/plugins/wa/skills/wa-interview/modes/<mode>/MODE.md`, follow it fully with the user's request.
 
-## เลือกโหมด
-1. อ่านสิ่งที่ผู้ใช้พิมพ์ตามหลังคำสั่ง `wa-interview` (หรือ `/wa-interview`) แล้วเลือกโหมดที่ตรงที่สุดจากตารางข้างล่าง
-2. ถ้าชัดว่าโหมดไหน (หรือมีโหมดเดียว) ให้บอกผู้ใช้หนึ่งบรรทัดว่าใช้โหมดอะไรเพราะอะไร แล้วทำต่อเลย
-3. ถ้าไม่ชัด หรือผู้ใช้ไม่ได้พิมพ์อะไรต่อท้าย ให้แสดงตัวเลือก 2–4 โหมดที่น่าจะใช่ (อธิบายภาษาไทยสั้นๆ) แล้วถามว่าจะเอาอันไหน
-4. ผู้ใช้พิมพ์ชื่อโหมดมาตรงๆ ได้ เช่น `/wa-interview decide-then-questionnaire-matt ...` หรือ `wa-interview decide-then-questionnaire-matt ...`
-5. พอเลือกโหมดได้แล้ว ให้อ่านไฟล์ `~/.gemini/config/plugins/wa/skills/wa-interview/modes/<โหมด>/MODE.md` (อยู่ในโฟลเดอร์ `modes/<โหมด>/MODE.md` ข้างไฟล์ `SKILL.md` นี้) แล้วทำตามทั้งหมด โดยส่งสิ่งที่ผู้ใช้ขอไปให้โหมดนั้น
+- `decide-then-questionnaire-matt`: interview, then a questionnaire for someone who knows the rest
+- `until-plan-clear-matt`: default: interview until the plan is clear
+- `with-glossary-matt`: interview + record terms in GLOSSARY.md and ADRs
 
-| โหมด | ของ | ทำอะไร |
-|---|---|---|
-| `decide-then-questionnaire-matt` | Matt Pocock | ซักถามเรื่องที่ต้องตัดสินใจ ถ้าเราตัดสินใจเองไม่ได้ จะทำเป็นแบบสอบถามไปถามคนที่ตัดสินใจได้ |
-| `until-plan-clear-matt` | Matt Pocock | ซักถามเราเรื่องแผนหรือไอเดียทีละข้อ จนทุกประเด็นชัด แค่คุยอย่างเดียว ไม่สร้างไฟล์ |
-| `with-glossary-matt` | Matt Pocock | ซักถามเรื่องแผนจนชัด และระหว่างคุยจะจดศัพท์ของโปรเจกต์ลง GLOSSARY.md (อภิธานศัพท์) กับบันทึกการตัดสินใจสำคัญเป็น ADR (บันทึกว่าเลือกอะไรเพราะอะไร) ไม่เขียน spec ไม่สร้าง issue |
+## In mode files
+- Paths are relative to the file naming them.
+- "Run `<path>`" = read it and follow it fully; never call it by name. "Run `<skill>`" = call that skill. Missing: say so.
+- Numbered `Run` steps: after each, short summary, ask before the next.
+- Subagents: `invoke_subagent`, `TypeName: "self"` (`"research"` for read-only).

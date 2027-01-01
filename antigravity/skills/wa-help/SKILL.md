@@ -1,22 +1,19 @@
 ---
 name: wa-help
 description: >-
-  ช่วยเหลือ: ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วจะแนะนำคำสั่งและโหมดที่ตรงให้ บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use when the user types `/wa-help` or `wa-help`, or asks which `wa-` command/skill to use.
+  Unsure which wa- command to use: recommends one for the task. Use when the user types `/wa-help` or `wa-help`, or asks which `wa-` command to use.
 ---
+Talk to user in simple Thai; specs, issues, PR text, reports, docs too. Code, files, branches, commands, tech terms: English.
 
-## ภาษา
-- คุยกับผู้ใช้เป็นภาษาไทยเสมอ: คำถาม คำตอบ สรุป และการขออนุญาต
-- งานที่เขียนให้ผู้ใช้อ่านเป็นภาษาไทย: spec, issue, คำอธิบาย PR, รายงาน, เอกสารออกแบบ
-- ชื่อในโค้ด ชื่อไฟล์ ชื่อ branch คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
-- ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
+## Pick mode
+- Named, clear, or only one: say which + why in one line, continue.
+- Unclear or no request: offer 2-4 modes, ask.
+- Read `~/.gemini/config/plugins/wa/skills/wa-help/modes/<mode>/MODE.md`, follow it fully with the user's request.
 
-## เลือกโหมด
-1. อ่านสิ่งที่ผู้ใช้พิมพ์ตามหลังคำสั่ง `wa-help` (หรือ `/wa-help`) แล้วเลือกโหมดที่ตรงที่สุดจากตารางข้างล่าง
-2. ถ้าชัดว่าโหมดไหน (หรือมีโหมดเดียว) ให้บอกผู้ใช้หนึ่งบรรทัดว่าใช้โหมดอะไรเพราะอะไร แล้วทำต่อเลย
-3. ถ้าไม่ชัด หรือผู้ใช้ไม่ได้พิมพ์อะไรต่อท้าย ให้แสดงตัวเลือก 2–4 โหมดที่น่าจะใช่ (อธิบายภาษาไทยสั้นๆ) แล้วถามว่าจะเอาอันไหน
-4. ผู้ใช้พิมพ์ชื่อโหมดมาตรงๆ ได้ เช่น `/wa-help find-which-skill-to-use-my ...` หรือ `wa-help find-which-skill-to-use-my ...`
-5. พอเลือกโหมดได้แล้ว ให้อ่านไฟล์ `~/.gemini/config/plugins/wa/skills/wa-help/modes/<โหมด>/MODE.md` (อยู่ในโฟลเดอร์ `modes/<โหมด>/MODE.md` ข้างไฟล์ `SKILL.md` นี้) แล้วทำตามทั้งหมด โดยส่งสิ่งที่ผู้ใช้ขอไปให้โหมดนั้น
+- `find-which-skill-to-use-my`: recommend a command
 
-| โหมด | ของ | ทำอะไร |
-|---|---|---|
-| `find-which-skill-to-use-my` | ของเรา | ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วมันจะแนะนำคำสั่ง wa- ที่ตรงที่สุดให้ |
+## In mode files
+- Paths are relative to the file naming them.
+- "Run `<path>`" = read it and follow it fully; never call it by name. "Run `<skill>`" = call that skill. Missing: say so.
+- Numbered `Run` steps: after each, short summary, ask before the next.
+- Subagents: `invoke_subagent`, `TypeName: "self"` (`"research"` for read-only).

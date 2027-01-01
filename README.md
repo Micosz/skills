@@ -32,7 +32,7 @@ bash ~/micosz-skills/install.sh
 
 **แก้กฎแล้ว:** แก้ `rules/micosz.md` แล้ว push จากนั้นให้แต่ละเครื่อง `git pull` และรัน `install.sh` ใหม่ repo นี้เป็น public ห้ามใส่ token รหัสผ่าน หรือข้อมูลส่วนตัว
 
-**แก้ skill แล้ว:** แก้ไฟล์ `MODE.md` ในโหมดที่ต้องการ แล้วรัน `python3 tools/build.py && python3 tools/build_antigravity.py` เพื่อสร้างตารางโหมด รายการคำสั่ง โฟลเดอร์ `antigravity/` และ README ใหม่ แล้วสร้าง ZIP ใหม่ไปอัปโหลดทับในบัญชีตามหัวข้อ "ใช้บน claude.ai" หรือรัน `./install.sh --terminal` (สำหรับ Terminal) หรือ `./install-antigravity.sh` (สำหรับ Gemini Antigravity)
+**แก้ skill แล้ว:** ไฟล์ที่ AI อ่านเขียนเป็นอังกฤษสั้นที่สุด (ฉบับไทยเต็มอยู่ใน branch `backup/thai-full`) แก้ไฟล์ `MODE.md` ในโหมดที่ต้องการ ส่วนชื่อและคำอธิบายโหมดอยู่ใน `tools/commands.json` แล้วรัน `python3 tools/build.py && python3 tools/build_antigravity.py` เพื่อสร้างตารางโหมด รายการคำสั่ง โฟลเดอร์ `antigravity/` และ README ใหม่ แล้วสร้าง ZIP ใหม่ไปอัปโหลดทับในบัญชีตามหัวข้อ "ใช้บน claude.ai" หรือรัน `./install.sh --terminal` (สำหรับ Terminal) หรือ `./install-antigravity.sh` (สำหรับ Gemini Antigravity)
 
 skill ของ Matt ที่ตั้งให้คนสั่งเอง (grill-me, to-spec, to-tickets ฯลฯ) Claude เรียกต่อเองไม่ได้ จึงคัดลอกเนื้อหามาไว้ใน `steps/` ของโหมดของ matt (MIT ดู `LICENSE-mattpocock`) Hairline ไม่มี plugin จึงคัดลอก skill มาไว้ในโหมดของ hairline (MIT ดู `LICENSE-hairline`) ส่วนของ unslop, hallmark, egm, claude เป็นทางลัดไปยัง plugin ต้นทาง ไม่ได้คัดลอกไฟล์มา
 

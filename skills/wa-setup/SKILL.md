@@ -1,25 +1,21 @@
 ---
 name: wa-setup
 description: >-
-  ตั้งค่าโปรเจกต์: ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำ automation บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use only when the user types this command.
+  Project setup: block risky git commands, pre-commit checks, automation suggestions. Use only when the user types this command.
 ---
+Talk to user in simple Thai; specs, issues, PR text, reports, docs too. Code, files, branches, commands, tech terms: English.
 
-## ภาษา
-- คุยกับผู้ใช้เป็นภาษาไทยเสมอ: คำถาม คำตอบ สรุป และการขออนุญาต
-- งานที่เขียนให้ผู้ใช้อ่านเป็นภาษาไทย: spec, issue, คำอธิบาย PR, รายงาน, เอกสารออกแบบ
-- ชื่อในโค้ด ชื่อไฟล์ ชื่อ branch คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
-- ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
+## Pick mode
+- Named, clear, or only one: say which + why in one line, continue.
+- Unclear or no request: offer 2-4 modes, ask.
+- Read `${CLAUDE_SKILL_DIR}/modes/<mode>/MODE.md`, follow it fully with the user's request.
 
-## เลือกโหมด
-1. อ่านสิ่งที่ผู้ใช้พิมพ์ตามหลังคำสั่ง ($ARGUMENTS) แล้วเลือกโหมดที่ตรงที่สุดจากตารางข้างล่าง
-2. ถ้าชัดว่าโหมดไหน (หรือมีโหมดเดียว) ให้บอกผู้ใช้หนึ่งบรรทัดว่าใช้โหมดอะไรเพราะอะไร แล้วทำต่อเลย
-3. ถ้าไม่ชัด หรือผู้ใช้ไม่ได้พิมพ์อะไร ให้แสดงตัวเลือก 2–4 โหมดที่น่าจะใช่ (อธิบายภาษาไทยสั้นๆ) แล้วถามว่าจะเอาอันไหน
-4. ผู้ใช้พิมพ์ชื่อโหมดมาตรงๆ ได้ เช่น `/wa-setup all-git-safety-matt ...`
-5. พอเลือกแล้ว ให้อ่าน `${CLAUDE_SKILL_DIR}/modes/<โหมด>/MODE.md` แล้วทำตามทั้งหมด โดยส่งสิ่งที่ผู้ใช้พิมพ์ต่อให้
+- `all-git-safety-matt`: both: block risky git + pre-commit
+- `block-risky-git-matt`: hook blocking push, reset --hard, branch -D...
+- `pre-commit-checks-matt`: format, typecheck, test before commit
+- `suggest-automations-claude`: suggest hooks, skills, plugins, MCP; read-only
 
-| โหมด | ของ | ทำอะไร |
-|---|---|---|
-| `all-git-safety-matt` | Matt Pocock | ตั้งค่าความปลอดภัยครบในคำสั่งเดียว: บล็อกคำสั่ง git อันตราย → ตั้งตรวจโค้ดก่อน commit |
-| `block-risky-git-matt` | Matt Pocock | ติดตั้ง hook ให้ Claude Code ไม่ยอมรันคำสั่ง git อันตราย เช่น push, reset --hard, branch -D (คำสั่งที่ทำโค้ดหายหรือส่งขึ้นเซิร์ฟเวอร์) |
-| `pre-commit-checks-matt` | Matt Pocock | ตั้งให้ทุกครั้งที่ commit จะจัดรูปแบบโค้ด (Prettier) ตรวจชนิดข้อมูล (typecheck) และรันเทสต์ก่อน ใช้ Husky กับ lint-staged |
-| `suggest-automations-claude` | Anthropic | ของ Anthropic: อ่านโปรเจกต์แล้วแนะนำว่าควรเพิ่ม hook (คำสั่งที่รันเองอัตโนมัติ), subagent, skill, plugin หรือ MCP server (ตัวเชื่อมเครื่องมือภายนอก) อะไร อ่านอย่างเดียว |
+## In mode files
+- Paths are relative to the file naming them.
+- "Run `<path>`" = read it and follow it fully; never call it by name. "Run `<skill>`" = call that skill. Missing: tell user to install its plugin.
+- Numbered `Run` steps: after each, short summary, ask before the next.

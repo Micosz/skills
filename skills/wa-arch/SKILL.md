@@ -1,26 +1,22 @@
 ---
 name: wa-arch
 description: >-
-  ออกแบบโครงสร้างระบบ: เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) ปรับโครงสร้างโค้ด และวาดแผนภาพระบบทั่วไปหรือ AWS ด้วย draw.io บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use only when the user types this command.
+  System design: design docs with AI review (EGM), code structure improvements, draw.io system/AWS diagrams. Use only when the user types this command.
 ---
+Talk to user in simple Thai; specs, issues, PR text, reports, docs too. Code, files, branches, commands, tech terms: English.
 
-## ภาษา
-- คุยกับผู้ใช้เป็นภาษาไทยเสมอ: คำถาม คำตอบ สรุป และการขออนุญาต
-- งานที่เขียนให้ผู้ใช้อ่านเป็นภาษาไทย: spec, issue, คำอธิบาย PR, รายงาน, เอกสารออกแบบ
-- ชื่อในโค้ด ชื่อไฟล์ ชื่อ branch คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
-- ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
+## Pick mode
+- Named, clear, or only one: say which + why in one line, continue.
+- Unclear or no request: offer 2-4 modes, ask.
+- Read `${CLAUDE_SKILL_DIR}/modes/<mode>/MODE.md`, follow it fully with the user's request.
 
-## เลือกโหมด
-1. อ่านสิ่งที่ผู้ใช้พิมพ์ตามหลังคำสั่ง ($ARGUMENTS) แล้วเลือกโหมดที่ตรงที่สุดจากตารางข้างล่าง
-2. ถ้าชัดว่าโหมดไหน (หรือมีโหมดเดียว) ให้บอกผู้ใช้หนึ่งบรรทัดว่าใช้โหมดอะไรเพราะอะไร แล้วทำต่อเลย
-3. ถ้าไม่ชัด หรือผู้ใช้ไม่ได้พิมพ์อะไร ให้แสดงตัวเลือก 2–4 โหมดที่น่าจะใช่ (อธิบายภาษาไทยสั้นๆ) แล้วถามว่าจะเอาอันไหน
-4. ผู้ใช้พิมพ์ชื่อโหมดมาตรงๆ ได้ เช่น `/wa-arch auto-review-loop-egm ...`
-5. พอเลือกแล้ว ให้อ่าน `${CLAUDE_SKILL_DIR}/modes/<โหมด>/MODE.md` แล้วทำตามทั้งหมด โดยส่งสิ่งที่ผู้ใช้พิมพ์ต่อให้
+- `auto-review-loop-egm`: EGM: auto review-and-fix loop on a design doc (many tokens)
+- `design-doc-egm`: full EGM: ideas, design doc, fresh-AI review, fixes; resumes
+- `draw-architecture-my`: draw/edit system or AWS diagram in draw.io
+- `improve-code-structure-matt`: find structure problems, report, tickets
+- `quick-check-egm`: short EGM for small specs, refactors, bug fixes
 
-| โหมด | ของ | ทำอะไร |
-|---|---|---|
-| `auto-review-loop-egm` | Google EGM | EGM แบบอัตโนมัติ: รีวิวแล้วแก้วนซ้ำไปเรื่อยๆ จนเอกสารออกแบบผ่าน (ใช้ token เยอะ) |
-| `design-doc-egm` | Google EGM | ออกแบบระบบแบบ EGM ของ Google ครบทั้งสาย: ระดมไอเดีย → เขียนเอกสารออกแบบ (design doc) → ให้ AI ตัวใหม่ที่ไม่รู้บริบทรีวิว → แก้ตาม ถ้าเคยเริ่มไว้แล้วจะทำต่อจากขั้นที่ค้าง (EGM = Elephant-Goldfish Model ช้าง = ตัวที่รู้เรื่องเยอะ ปลาทอง = ตัวที่ไม่รู้อะไรเลย) |
-| `draw-architecture-my` | ของเรา | วาดหรือแก้แผนภาพระบบทั่วไป on-premise, hybrid และ AWS เป็นไฟล์ draw.io ที่แก้ต่อได้ |
-| `improve-code-structure-matt` | Matt Pocock | สแกนโค้ดหาจุดที่โครงสร้างควรปรับให้ดีขึ้น ทำรายงานเป็นหน้าเว็บ แล้วแตกจุดที่เราเลือกเป็น issue (งานย่อยบน GitHub) |
-| `quick-check-egm` | Google EGM | EGM แบบย่อ 5 ขั้น สำหรับงานเล็ก เช่นแก้ spec นิดหน่อย refactor (จัดโค้ดใหม่โดยไม่เปลี่ยนการทำงาน) หรือแก้บั๊ก |
+## In mode files
+- Paths are relative to the file naming them.
+- "Run `<path>`" = read it and follow it fully; never call it by name. "Run `<skill>`" = call that skill. Missing: tell user to install its plugin.
+- Numbered `Run` steps: after each, short summary, ask before the next.

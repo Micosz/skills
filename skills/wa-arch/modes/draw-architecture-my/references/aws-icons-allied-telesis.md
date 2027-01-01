@@ -1,15 +1,8 @@
-# Icons: Allied Telesis isometric computer/server/network (bonus library for 3D diagrams)
-
-Companion to `aws-icons-3d.md`. Use this when a **3D/isometric** diagram needs a generic client device, on-prem server, server rack, or network hardware icon that has no AWS-specific equivalent in `mxgraph.aws3d.*`. Verified directly against draw.io's own source: `https://raw.githubusercontent.com/jgraph/drawio/master/src/main/webapp/js/diagramly/sidebar/Sidebar-AlliedTelesis.js`.
-
-## Critical facts
-
-- Unlike `aws3d`/`aws4`, these are **not stencil shapes** — they are SVG **images** bundled inside the draw.io app itself, referenced by relative path. Style pattern:
-  ```
-  image;points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/<category>/<File>.svg;
-  ```
-- Because the image path is relative to draw.io's own bundled assets, this only renders correctly when the `.drawio` file is opened inside an actual draw.io instance (diagrams.net web app, desktop app, or VS Code extension) — which is the normal way these files get opened, so this is not a practical limitation, just something to be aware of if ever rendering outside draw.io.
-- Only use these for generic hardware that has no AWS-specific icon. Don't substitute them for an AWS service that already has a real icon in `aws3d` (e.g. don't swap out `dynamoDb` or `lambda`) — mixing in generic hardware icons only where AWS has no equivalent keeps the diagram coherent.
+# Allied Telesis isometric hardware (for 3D diagrams)
+Generic clients, servers, racks, network gear only when `aws3d` has no icon. SVG images inside draw.io (render only in draw.io):
+```
+image;points=[];aspect=fixed;html=1;align=center;shadow=0;dashed=0;image=img/lib/allied_telesis/<category>/<File>.svg;
+```
 
 ## Verified shape table (sizes are w x h in px)
 

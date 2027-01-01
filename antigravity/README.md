@@ -5,13 +5,6 @@
 ## ติดตั้ง
 รัน `./install-antigravity.sh` จาก root ของ repo นี้ ระบบจะคัดลอกปลั๊กอินไปไว้ที่ `~/.gemini/config/plugins/wa/` (Global ใช้ได้กับทุกโปรเจกต์)
 
-# รายการคำสั่ง wa- (สำหรับ Gemini Antigravity)
-
-มีคำสั่ง 10 ตัว พิมพ์คำสั่งตามด้วยสิ่งที่อยากทำในช่องแชตได้เลย เช่น `/wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ` หรือ `wa-ui แก้หน้า landing ให้ดูไม่เหมือน AI ทำ`
-
-- **แค่อยากคุยให้เรื่องชัด:** `/wa-interview`
-- **อยากให้วางแผนครบจนได้ spec และ issue:** `/wa-plan`
-
 | คำสั่ง | ใช้ตอน |
 |---|---|
 | `/wa-help` (หรือ `wa-help`) | **ช่วยเหลือ:** ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วจะแนะนำคำสั่งและโหมดที่ตรงให้ |
@@ -23,7 +16,7 @@
 | `/wa-optimize` (หรือ `wa-optimize`) | **ปรับโปรเจกต์:** ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว |
 | `/wa-docs` (หรือ `wa-docs`) | **เอกสาร:** รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน |
 | `/wa-learn` (หรือ `wa-learn`) | **เรียนรู้:** ให้ AI สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด |
-| `/wa-setup` (หรือ `wa-setup`) | **ตั้งค่าโปรเจกต์:** ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำการตั้งค่า Antigravity |
+| `/wa-setup` (หรือ `wa-setup`) | **ตั้งค่าโปรเจกต์:** ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำ automation |
 
 ถ้าอยากเจาะจงโหมด พิมพ์ชื่อโหมดต่อท้าย เช่น `/wa-ui fix-ai-look-unslop`
 
@@ -147,6 +140,6 @@
 | โหมด | ของ | ทำอะไร |
 |---|---|---|
 | `all-git-safety-matt` | Matt Pocock | ตั้งค่าความปลอดภัยครบในคำสั่งเดียว: บล็อกคำสั่ง git อันตราย → ตั้งตรวจโค้ดก่อน commit |
-| `block-risky-git-matt` | Matt Pocock | ติดตั้ง hook ให้ Antigravity ไม่ยอมรันคำสั่ง git อันตราย เช่น push, reset --hard, branch -D (คำสั่งที่ทำโค้ดหายหรือส่งขึ้นเซิร์ฟเวอร์) |
+| `block-risky-git-matt` | Matt Pocock | ติดตั้ง hook ให้ Gemini Antigravity ไม่ยอมรันคำสั่ง git อันตราย เช่น push, reset --hard, branch -D (คำสั่งที่ทำโค้ดหายหรือส่งขึ้นเซิร์ฟเวอร์) |
 | `pre-commit-checks-matt` | Matt Pocock | ตั้งให้ทุกครั้งที่ commit จะจัดรูปแบบโค้ด (Prettier) ตรวจชนิดข้อมูล (typecheck) และรันเทสต์ก่อน ใช้ Husky กับ lint-staged |
-| `suggest-automations-claude` | Antigravity Setup | อ่านโปรเจกต์แล้วแนะนำว่าควรเพิ่ม Rule, Hook (คำสั่งที่รันเองอัตโนมัติ), Subagent, Skill, Plugin หรือ MCP Server อะไรใน Antigravity (อ่านอย่างเดียว) |
+| `suggest-automations-claude` | Anthropic | ของ Anthropic: อ่านโปรเจกต์แล้วแนะนำว่าควรเพิ่ม hook (คำสั่งที่รันเองอัตโนมัติ), subagent, skill, plugin หรือ MCP server (ตัวเชื่อมเครื่องมือภายนอก) อะไร อ่านอย่างเดียว |

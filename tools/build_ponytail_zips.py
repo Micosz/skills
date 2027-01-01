@@ -8,15 +8,10 @@ import glob, os, re, zipfile
 root = sorted(glob.glob(os.path.expanduser("~/.claude/plugins/cache/ponytail/ponytail/*/")),
               key=lambda p: [int(x) for x in re.findall(r"\d+", p.rstrip("/").split("/")[-1])])[-1]
 LICENSE = open(root + "LICENSE").read()
-LANG = """
-## ภาษา
-- คุยกับผู้ใช้เป็นภาษาไทยเสมอ คำตอบยังต้องสั้นและตรงตามกฎของ Ponytail
-- ชื่อในโค้ด ชื่อไฟล์ คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
-- ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
-"""
+LANG = "\nTalk to user in simple Thai, as short as Ponytail asks. Code, files, commands, tech terms: English.\n"
 SKILLS = {
-    "ponytail": ("ponytail-mode", "โหมด Ponytail: แก้งานด้วยโค้ดน้อยที่สุดที่ยังแก้ได้ครบ และตอบสั้นอ่านรอบเดียวเข้าใจ ใช้เมื่อผู้ใช้พูดว่า ponytail, ทำแบบง่ายสุด หรือบ่นว่าโค้ดเยอะเกิน ระดับ lite, full, ultra"),
-    "ponytail-review": ("ponytail-review", "รีวิวโค้ดแบบ Ponytail: ถูกไหม ปลอดภัยไหม รับโหลดจริงได้ไหม มีเทสต์ไหม เร็วพอไหม และทุกบรรทัดจำเป็นไหม อธิบายเป็นภาษาง่าย ใช้เมื่อผู้ใช้ขอรีวิวโค้ด PR หรือ commit"),
+    "ponytail": ("ponytail-mode", "Ponytail mode: smallest code that fully solves the task, short clear replies. Use when user says ponytail, simplest way, or complains about too much code. Levels: lite, full, ultra."),
+    "ponytail-review": ("ponytail-review", "Ponytail code review: correct, safe, holds under load, tested, fast, every line needed. Plain words. Use when user asks to review code, a PR or a commit."),
 }
 out = "dist/claude-ai/ponytail"; os.makedirs(out, exist_ok=True)
 for src, (name, desc) in SKILLS.items():

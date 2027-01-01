@@ -1,0 +1,235 @@
+{
+ "wa-help": {
+  "th_title": "ช่วยเหลือ",
+  "th": "ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วจะแนะนำคำสั่งและโหมดที่ตรงให้",
+  "en": "Unsure which wa- command to use: recommends one for the task.",
+  "modes": {
+   "find-which-skill-to-use-my": {
+    "en": "recommend a command",
+    "th": "ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วมันจะแนะนำคำสั่ง wa- ที่ตรงที่สุดให้"
+   }
+  }
+ },
+ "wa-interview": {
+  "th_title": "คุยอย่างเดียว",
+  "th": "ให้ Claude ซักถามเราจนเรื่องชัด ไม่เขียน spec ไม่สร้าง issue ไม่แก้โค้ด",
+  "en": "Talk only: interview the user until an idea is clear. No spec, issues or code.",
+  "modes": {
+   "decide-then-questionnaire-matt": {
+    "en": "interview, then a questionnaire for someone who knows the rest",
+    "th": "ซักถามเรื่องที่ต้องตัดสินใจ ถ้าเราตัดสินใจเองไม่ได้ จะทำเป็นแบบสอบถามไปถามคนที่ตัดสินใจได้"
+   },
+   "until-plan-clear-matt": {
+    "en": "default: interview until the plan is clear",
+    "th": "ซักถามเราเรื่องแผนหรือไอเดียทีละข้อ จนทุกประเด็นชัด แค่คุยอย่างเดียว ไม่สร้างไฟล์"
+   },
+   "with-glossary-matt": {
+    "en": "interview + record terms in GLOSSARY.md and ADRs",
+    "th": "ซักถามเรื่องแผนจนชัด และระหว่างคุยจะจดศัพท์ของโปรเจกต์ลง GLOSSARY.md (อภิธานศัพท์) กับบันทึกการตัดสินใจสำคัญเป็น ADR (บันทึกว่าเลือกอะไรเพราะอะไร) ไม่เขียน spec ไม่สร้าง issue"
+   }
+  }
+ },
+ "wa-plan": {
+  "th_title": "วางแผนครบสาย",
+  "th": "ซักถาม แล้วเขียน spec แตกเป็น issue, ค้นคว้าก่อนวางแผน, ทำต้นแบบลองไอเดีย, คัดแยก issue",
+  "en": "Plan features: interview, spec, issues; research first, prototype, triage, split big projects.",
+  "modes": {
+   "feature-to-spec-and-issues-matt": {
+    "en": "default for a feature: interview, spec, issues",
+    "th": "วางแผนฟีเจอร์ใหม่ครบสาย: ซักถามจนชัด → เขียน spec (เอกสารบอกว่าต้องสร้างอะไร) → แตกเป็น issue (งานย่อยบน GitHub ที่ติดตามได้)"
+   },
+   "sort-new-issues-matt": {
+    "en": "triage incoming issues, split into tickets",
+    "th": "คัดแยก issue ที่เข้ามาใหม่ (triage) ว่าจะทำ ไม่ทำ หรือต้องถามเพิ่ม แล้วแตกตัวที่รับทำเป็นงานย่อย"
+   },
+   "spec-issues-plus-glossary-matt": {
+    "en": "same as feature + glossary and ADRs",
+    "th": "เหมือนตัววางแผนฟีเจอร์ แต่ระหว่างซักถามจะจดศัพท์ของโปรเจกต์ลง GLOSSARY.md (อภิธานศัพท์) และบันทึกการตัดสินใจสำคัญเป็น ADR (Architecture Decision Record = บันทึกว่าเลือกอะไรเพราะอะไร)"
+   },
+   "split-big-project-matt": {
+    "en": "too big for one session: decision map, then issues",
+    "th": "งานใหญ่ที่ต้องทำหลายวันหรือหลาย session: วาดแผนที่ว่ามีเรื่องอะไรต้องตัดสินใจบ้าง แล้วแตกเป็น issue"
+   },
+   "topic-then-spec-matt": {
+    "en": "unfamiliar topic: research, interview, spec",
+    "th": "ค้นข้อมูลจากแหล่งที่เชื่อถือได้พร้อมอ้างอิง → ซักถามเรื่องแผน → เขียน spec (เอกสารบอกว่าต้องสร้างอะไร)"
+   },
+   "try-idea-prototype-matt": {
+    "en": "unsure design: interview, throwaway prototype",
+    "th": "ซักถามเรื่องที่ยังตัดสินใจเรื่องดีไซน์ไม่ได้ แล้วทำต้นแบบทิ้งได้ (prototype) มาลองดูก่อน"
+   }
+  }
+ },
+ "wa-arch": {
+  "th_title": "ออกแบบโครงสร้างระบบ",
+  "th": "เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) ปรับโครงสร้างโค้ด และวาดแผนภาพระบบทั่วไปหรือ AWS ด้วย draw.io",
+  "en": "System design: design docs with AI review (EGM), code structure improvements, draw.io system/AWS diagrams.",
+  "modes": {
+   "auto-review-loop-egm": {
+    "en": "EGM: auto review-and-fix loop on a design doc (many tokens)",
+    "th": "EGM แบบอัตโนมัติ: รีวิวแล้วแก้วนซ้ำไปเรื่อยๆ จนเอกสารออกแบบผ่าน (ใช้ token เยอะ)"
+   },
+   "design-doc-egm": {
+    "en": "full EGM: ideas, design doc, fresh-AI review, fixes; resumes",
+    "th": "ออกแบบระบบแบบ EGM ของ Google ครบทั้งสาย: ระดมไอเดีย → เขียนเอกสารออกแบบ (design doc) → ให้ AI ตัวใหม่ที่ไม่รู้บริบทรีวิว → แก้ตาม ถ้าเคยเริ่มไว้แล้วจะทำต่อจากขั้นที่ค้าง (EGM = Elephant-Goldfish Model ช้าง = ตัวที่รู้เรื่องเยอะ ปลาทอง = ตัวที่ไม่รู้อะไรเลย)"
+   },
+   "draw-architecture-my": {
+    "en": "draw/edit system or AWS diagram in draw.io",
+    "th": "วาดหรือแก้แผนภาพระบบทั่วไป on-premise, hybrid และ AWS เป็นไฟล์ draw.io ที่แก้ต่อได้"
+   },
+   "improve-code-structure-matt": {
+    "en": "find structure problems, report, tickets",
+    "th": "สแกนโค้ดหาจุดที่โครงสร้างควรปรับให้ดีขึ้น ทำรายงานเป็นหน้าเว็บ แล้วแตกจุดที่เราเลือกเป็น issue (งานย่อยบน GitHub)"
+   },
+   "quick-check-egm": {
+    "en": "short EGM for small specs, refactors, bug fixes",
+    "th": "EGM แบบย่อ 5 ขั้น สำหรับงานเล็ก เช่นแก้ spec นิดหน่อย refactor (จัดโค้ดใหม่โดยไม่เปลี่ยนการทำงาน) หรือแก้บั๊ก"
+   }
+  }
+ },
+ "wa-ui": {
+  "th_title": "หน้าตาเว็บและภาพประกอบ",
+  "th": "ทำเว็บอลังการ 3D และ scroll animation (ค่าเริ่มต้น) หรือแบบเรียบ แก้ รื้อ ให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline)",
+  "en": "Web UI: wow 3D/scroll pages (default), clean pages, fix, rebuild or score pages (Hallmark, Unslop), line art that follows the mouse (Hairline).",
+  "modes": {
+   "fix-ai-look-unslop": {
+    "en": "fix a page that looks AI-made, no rebuild",
+    "th": "แก้หน้าเว็บเดิมที่ดูเหมือน AI ทำ (เช่นไล่สีม่วง เงาเรือง emoji เต็มไปหมด) ให้มีเอกลักษณ์ โดยไม่ต้องรื้อทั้งหน้า"
+   },
+   "fix-page-full-flow-my": {
+    "en": "Unslop fix, then optional Hairline art",
+    "th": "สายแก้หน้าเว็บเดิมครบในคำสั่งเดียว: Unslop แก้หน้าที่ดูเหมือน AI ทำ → ถามว่าเอาภาพ Hairline ไหม"
+   },
+   "line-art-from-idea-hairline": {
+    "en": "interactive isometric line art from an idea",
+    "th": "วาดภาพประกอบลายเส้นมุมมองสามมิติเอียง (isometric) ที่ขยับตามเมาส์ จากไอเดียของเรา ได้เป็นไฟล์ HTML ไฟล์เดียว เหมาะทำภาพใหญ่หน้าแรกเว็บ (hero)"
+   },
+   "line-art-from-svg-hairline": {
+    "en": "interactive line art from an SVG",
+    "th": "แปลงไฟล์รูปเวกเตอร์ (SVG) ที่มีอยู่ เช่นโลโก้หรือไอคอน ให้เป็นภาพลายเส้นแบบ Hairline ที่ขยับตามเมาส์"
+   },
+   "new-page-full-flow-my": {
+    "en": "clean new page + optional Hairline + audit",
+    "th": "สายออกแบบหน้าเว็บใหม่ครบในคำสั่งเดียว: Hallmark สร้างหน้า → ถามว่าเอาภาพ Hairline ไหม → Hallmark ตรวจซ้ำ"
+   },
+   "new-page-hallmark": {
+    "en": "clean new page",
+    "th": "สร้างหน้าเว็บใหม่ให้ดูเหมือนนักออกแบบทำ ไม่ใช่หน้าตาจืดๆ แบบที่ AI ชอบทำ (ใช้กับหน้าใหม่เท่านั้น)"
+   },
+   "new-page-wow-my": {
+    "en": "default: 3D, scroll animation, wow",
+    "th": "(ค่าเริ่มต้น) ทำหน้าเว็บอลังการด้วย 3D และแอนิเมชันตามการเลื่อนหน้าจอ ทั้งหน้าใหม่และเพิ่มลูกเล่นให้หน้าเดิม"
+   },
+   "rebuild-page-hallmark": {
+    "en": "redesign a whole page, keep content and brand",
+    "th": "รื้อโครงหน้าเว็บเดิมแล้วออกแบบใหม่ทั้งหน้า แต่เก็บเนื้อหาและแบรนด์ไว้เหมือนเดิม"
+   },
+   "score-page-hallmark": {
+    "en": "audit a page, report only",
+    "th": "ให้คะแนนหน้าเว็บเดิมว่าดูเหมือน AI ทำตรงไหนบ้าง ได้รายงานอย่างเดียว ไม่แก้ไฟล์"
+   }
+  }
+ },
+ "wa-code": {
+  "th_title": "เขียนโค้ดและแก้บั๊ก",
+  "th": "เขียนโค้ดตาม issue หรือ spec จนเป็น PR แก้บั๊ก และรีวิวแผนหรือโค้ดตั้งแต่ต้นจนจบ",
+  "en": "Code issues or a spec into a PR, fix bugs, review plans or code end to end.",
+  "modes": {
+   "find-fix-bug-to-pr-matt": {
+    "en": "diagnose, fix, regression test, PR",
+    "th": "หาสาเหตุบั๊กทีละขั้น แก้ แล้วเขียนเทสต์กันบั๊กกลับมา (regression test) แล้วเขียน PR"
+   },
+   "issues-to-pr-matt": {
+    "en": "default: issue/spec, TDD, review, PR",
+    "th": "เขียนโค้ดตาม issue หรือ spec แบบเขียนเทสต์ก่อน (TDD) แล้วรีวิวโค้ด แล้วเขียนคำอธิบาย PR (pull request = คำขอรวมโค้ดเข้า branch หลัก)"
+   },
+   "issues-to-pr-secure-check-matt": {
+    "en": "same + security review",
+    "th": "เขียนโค้ดตาม issue → ตรวจช่องโหว่ความปลอดภัย (security review) → เขียน PR"
+   },
+   "issues-to-pr-with-setup-guide-matt": {
+    "en": "same + wizard for manual steps (API keys etc.)",
+    "th": "เขียนโค้ดตาม issue → ทำสคริปต์ถามตอบ (wizard) พาเราทำขั้นตอนที่คนต้องทำเอง เช่นใส่ API key → เขียน PR"
+   },
+   "review-end-to-end-my": {
+    "en": "review a plan/diff/PR, read-only",
+    "th": "รีวิวแผน spec, PR, diff หรือโค้ดแบบ Scrutinize ตรวจความจำเป็นและไล่พฤติกรรมจริงพร้อมหลักฐาน"
+   },
+   "spec-to-pr-parallel-matt": {
+    "en": "whole spec with parallel subagents, 1 PR",
+    "th": "ทำทั้ง spec ทีเดียว โดยแบ่งงานให้ AI ผู้ช่วยหลายตัว (subagent) ทำพร้อมกันบน branch เดียว แล้วเขียน PR"
+   },
+   "ts-tests-to-shoehorn-matt": {
+    "en": "replace `as` in TS tests with shoehorn",
+    "th": "เฉพาะ TypeScript: เปลี่ยนไฟล์เทสต์ที่ใช้ `as` บังคับชนิดข้อมูล (type assertion) ไปใช้ไลบรารี shoehorn ซึ่งปลอดภัยกว่า"
+   }
+  }
+ },
+ "wa-optimize": {
+  "th_title": "ปรับโปรเจกต์",
+  "th": "ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว",
+  "en": "Optimize a project: faster/smaller, remove dead code, security check of risky folders, tidy folders. Asks once first.",
+  "modes": {}
+ },
+ "wa-docs": {
+  "th_title": "เอกสาร",
+  "th": "รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน",
+  "en": "Docs: Thai Word reports, folder READMEs, check docs against code, handoff and retro.",
+  "modes": {
+   "check-docs-match-code-egm": {
+    "en": "report where design docs and code differ",
+    "th": "ตรวจว่าเอกสารออกแบบกับโค้ดจริงยังตรงกันไหม (drift = เอกสารกับโค้ดค่อยๆ เพี้ยนออกจากกัน) ได้รายงานจุดที่ไม่ตรง"
+   },
+   "handoff-and-retro-matt": {
+    "en": "handoff doc for the next session + retrospective",
+    "th": "สรุปงานใน session นี้เป็นเอกสารส่งต่อ (handoff) ให้ AI ตัวต่อไปทำต่อได้ แล้วทบทวน (retro) ว่าควรปรับการตั้งค่าอะไร"
+   },
+   "thai-word-report-my": {
+    "en": "Thai report as Word .docx",
+    "th": "ทำรายงาน Word ภาษาไทยที่แก้ไขต่อได้ แบบหนึ่งคอลัมน์ (CS301) หรือบทความสองคอลัมน์ (CS374) ใส่ตัวคั่นคำล่องหน (U+200B) ให้ตัดบรรทัดภาษาไทยสวย และตรวจให้แล้ว"
+   },
+   "write-folder-readmes-egm": {
+    "en": "README.md for every folder in a chosen area",
+    "th": "เขียนไฟล์ README.md (ไฟล์อธิบายว่าโฟลเดอร์นี้มีอะไร) ให้ทุกโฟลเดอร์ในส่วนของโปรเจกต์ที่เลือก"
+   }
+  }
+ },
+ "wa-learn": {
+  "th_title": "เรียนรู้",
+  "th": "ให้ Claude สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด",
+  "en": "Teach the user a topic, or make coding exercises.",
+  "modes": {
+   "make-exercises-matt": {
+    "en": "exercise folders with problems, solutions, explainers",
+    "th": "สร้างโฟลเดอร์แบบฝึกหัด มีโจทย์ เฉลย และคำอธิบาย เหมาะกับคนทำคอร์สสอนเขียนโค้ด"
+   },
+   "teach-me-a-topic-matt": {
+    "en": "teach over many sessions",
+    "th": "ให้ Claude สอนเรื่องที่อยากรู้ต่อเนื่องหลาย session และถ้างงตรงไหน จะอธิบายใหม่ให้ง่ายขึ้น"
+   }
+  }
+ },
+ "wa-setup": {
+  "th_title": "ตั้งค่าโปรเจกต์",
+  "th": "ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำ automation",
+  "en": "Project setup: block risky git commands, pre-commit checks, automation suggestions.",
+  "modes": {
+   "all-git-safety-matt": {
+    "en": "both: block risky git + pre-commit",
+    "th": "ตั้งค่าความปลอดภัยครบในคำสั่งเดียว: บล็อกคำสั่ง git อันตราย → ตั้งตรวจโค้ดก่อน commit"
+   },
+   "block-risky-git-matt": {
+    "en": "hook blocking push, reset --hard, branch -D...",
+    "th": "ติดตั้ง hook ให้ Claude Code ไม่ยอมรันคำสั่ง git อันตราย เช่น push, reset --hard, branch -D (คำสั่งที่ทำโค้ดหายหรือส่งขึ้นเซิร์ฟเวอร์)"
+   },
+   "pre-commit-checks-matt": {
+    "en": "format, typecheck, test before commit",
+    "th": "ตั้งให้ทุกครั้งที่ commit จะจัดรูปแบบโค้ด (Prettier) ตรวจชนิดข้อมูล (typecheck) และรันเทสต์ก่อน ใช้ Husky กับ lint-staged"
+   },
+   "suggest-automations-claude": {
+    "en": "suggest hooks, skills, plugins, MCP; read-only",
+    "th": "ของ Anthropic: อ่านโปรเจกต์แล้วแนะนำว่าควรเพิ่ม hook (คำสั่งที่รันเองอัตโนมัติ), subagent, skill, plugin หรือ MCP server (ตัวเชื่อมเครื่องมือภายนอก) อะไร อ่านอย่างเดียว"
+   }
+  }
+ }
+}
