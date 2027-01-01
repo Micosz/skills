@@ -1,6 +1,7 @@
 ---
 name: wa-setup
-description: ตั้งค่าโปรเจกต์: ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำ automation บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use only when the user types this command.
+description: >-
+  ตั้งค่าโปรเจกต์: ตั้ง hook กันคำสั่ง git อันตราย, ตรวจโค้ดก่อน commit, แนะนำ automation บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use only when the user types this command.
 ---
 
 ## ภาษา

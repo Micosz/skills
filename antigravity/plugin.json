@@ -2,7 +2,7 @@
   "name": "wa",
   "displayName": "Wa Skills (Micosz)",
   "version": "1.0.0",
-  "description": "ชุดคำสั่ง wa- และกฎส่วนตัวของ Micosz สำหรับ Gemini Antigravity (คุยภาษาไทย ครบทั้ง 10 คำสั่ง 39 โหมด): ช่วยเหลือ ซักถาม วางแผน ออกแบบระบบ (EGM) ออกแบบ UI/3D/ภาพลายเส้น (Wow 3D, Hallmark, Unslop, Hairline) เขียนโค้ด/แก้บั๊ก ปรับโปรเจกต์ให้เร็วและปลอดภัย (wa-optimize) ทำเอกสาร/รายงาน Word ไทย เรียนรู้ และตั้งค่าโปรเจกต์",
+  "description": "ชุดคำสั่ง wa- และกฎส่วนตัวของ Micosz สำหรับ Gemini Antigravity (คุยภาษาไทย ครบทั้ง 10 คำสั่ง 41 โหมด): ช่วยเหลือ ซักถาม วางแผน ออกแบบระบบ (EGM) ออกแบบ UI/3D/ภาพลายเส้น (Wow 3D, Hallmark, Unslop, Hairline) เขียนโค้ด/แก้บั๊ก ปรับโปรเจกต์ให้เร็วและปลอดภัย (wa-optimize) ทำเอกสาร/รายงาน Word ไทย เรียนรู้ และตั้งค่าโปรเจกต์",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Micosz",

@@ -5,6 +5,12 @@ skill ของ Micosz สำหรับ Claude Code ทุกคำสั่�
 
 ทุกคำสั่งคุยกับผู้ใช้เป็นภาษาไทย ไม่รู้จะใช้ตัวไหน พิมพ์ `/wa-help`
 
+## Codex
+
+รัน `python3 tools/build_codex.py` จาก root ของ repo เพื่อสร้างชุด Codex จากแพ็กเกจ Antigravity ที่รวม dependencies ไว้แล้ว คัดลอกโฟลเดอร์ wa-* จาก `dist/codex/skills/` ไปยัง `~/.codex/skills/` และ `dist/codex/wa-resources/` ไปยัง `~/.codex/wa-resources/` สำรองของเดิมก่อนอัปเดต รวมกฎจาก `rules/micosz.md` ใน `~/.codex/AGENTS.md` โดยรักษาคำสั่งส่วนตัวเดิม เริ่มแชตใหม่แล้วพิมพ์ `$wa-help` หรือ `$wa-code review-end-to-end-my`
+
+ถ้าแก้ต้นฉบับ ให้รัน `python3 tools/build.py` แล้ว `python3 tools/build_antigravity.py` ก่อนสร้างชุด Codex ใหม่ เอกสาร Matt Pocock ที่กู้คืนใน vendors มาจาก [mattpocock/skills](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) ตาม LICENSE ที่แนบไว้
+
 ## ติดตั้ง
 
 **ให้ AI ลงให้ (Mac และ Windows):** เปิด Claude Code ในเครื่องใหม่ แล้ววางข้อความนี้
@@ -64,9 +70,9 @@ python3 tools/build_zips.py
 | `/wa-help` | **ช่วยเหลือ:** ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วจะแนะนำคำสั่งและโหมดที่ตรงให้ |
 | `/wa-interview` | **คุยอย่างเดียว:** ให้ Claude ซักถามเราจนเรื่องชัด ไม่เขียน spec ไม่สร้าง issue ไม่แก้โค้ด |
 | `/wa-plan` | **วางแผนครบสาย:** ซักถาม แล้วเขียน spec แตกเป็น issue, ค้นคว้าก่อนวางแผน, ทำต้นแบบลองไอเดีย, คัดแยก issue |
-| `/wa-arch` | **ออกแบบโครงสร้างระบบ:** เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) และหาจุดที่โครงสร้างโค้ดควรปรับ |
+| `/wa-arch` | **ออกแบบโครงสร้างระบบ:** เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) ปรับโครงสร้างโค้ด และวาดแผนภาพระบบทั่วไปหรือ AWS ด้วย draw.io |
 | `/wa-ui` | **หน้าตาเว็บและภาพประกอบ:** ทำเว็บอลังการ 3D และ scroll animation (ค่าเริ่มต้น) หรือแบบเรียบ แก้ รื้อ ให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline) |
-| `/wa-code` | **เขียนโค้ดและแก้บั๊ก:** เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก |
+| `/wa-code` | **เขียนโค้ดและแก้บั๊ก:** เขียนโค้ดตาม issue หรือ spec จนเป็น PR แก้บั๊ก และรีวิวแผนหรือโค้ดตั้งแต่ต้นจนจบ |
 | `/wa-optimize` | **ปรับโปรเจกต์:** ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว |
 | `/wa-docs` | **เอกสาร:** รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน |
 | `/wa-learn` | **เรียนรู้:** ให้ Claude สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด |
@@ -143,6 +149,7 @@ python3 tools/build_zips.py
 |---|---|---|
 | `auto-review-loop-egm` | Google EGM | EGM แบบอัตโนมัติ: รีวิวแล้วแก้วนซ้ำไปเรื่อยๆ จนเอกสารออกแบบผ่าน (ใช้ token เยอะ) |
 | `design-doc-egm` | Google EGM | ออกแบบระบบแบบ EGM ของ Google ครบทั้งสาย: ระดมไอเดีย → เขียนเอกสารออกแบบ (design doc) → ให้ AI ตัวใหม่ที่ไม่รู้บริบทรีวิว → แก้ตาม ถ้าเคยเริ่มไว้แล้วจะทำต่อจากขั้นที่ค้าง (EGM = Elephant-Goldfish Model ช้าง = ตัวที่รู้เรื่องเยอะ ปลาทอง = ตัวที่ไม่รู้อะไรเลย) |
+| `draw-architecture-my` | ของเรา | วาดหรือแก้แผนภาพระบบทั่วไป on-premise, hybrid และ AWS เป็นไฟล์ draw.io ที่แก้ต่อได้ |
 | `improve-code-structure-matt` | Matt Pocock | สแกนโค้ดหาจุดที่โครงสร้างควรปรับให้ดีขึ้น ทำรายงานเป็นหน้าเว็บ แล้วแตกจุดที่เราเลือกเป็น issue (งานย่อยบน GitHub) |
 | `quick-check-egm` | Google EGM | EGM แบบย่อ 5 ขั้น สำหรับงานเล็ก เช่นแก้ spec นิดหน่อย refactor (จัดโค้ดใหม่โดยไม่เปลี่ยนการทำงาน) หรือแก้บั๊ก |
 
@@ -168,6 +175,7 @@ python3 tools/build_zips.py
 | `issues-to-pr-matt` | Matt Pocock | เขียนโค้ดตาม issue หรือ spec แบบเขียนเทสต์ก่อน (TDD) แล้วรีวิวโค้ด แล้วเขียนคำอธิบาย PR (pull request = คำขอรวมโค้ดเข้า branch หลัก) |
 | `issues-to-pr-secure-check-matt` | Matt Pocock | เขียนโค้ดตาม issue → ตรวจช่องโหว่ความปลอดภัย (security review) → เขียน PR |
 | `issues-to-pr-with-setup-guide-matt` | Matt Pocock | เขียนโค้ดตาม issue → ทำสคริปต์ถามตอบ (wizard) พาเราทำขั้นตอนที่คนต้องทำเอง เช่นใส่ API key → เขียน PR |
+| `review-end-to-end-my` | ของเรา | รีวิวแผน spec, PR, diff หรือโค้ดแบบ Scrutinize ตรวจความจำเป็นและไล่พฤติกรรมจริงพร้อมหลักฐาน |
 | `spec-to-pr-parallel-matt` | Matt Pocock | ทำทั้ง spec ทีเดียว โดยแบ่งงานให้ AI ผู้ช่วยหลายตัว (subagent) ทำพร้อมกันบน branch เดียว แล้วเขียน PR |
 | `ts-tests-to-shoehorn-matt` | Matt Pocock | เฉพาะ TypeScript: เปลี่ยนไฟล์เทสต์ที่ใช้ `as` บังคับชนิดข้อมูล (type assertion) ไปใช้ไลบรารี shoehorn ซึ่งปลอดภัยกว่า |
 

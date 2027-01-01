@@ -15,11 +15,11 @@ shutil.rmtree(out, ignore_errors=True); os.makedirs(out)
 for name in sorted(os.listdir("skills")):
     src = f"skills/{name}"
     text = open(f"{src}/SKILL.md").read()
-    desc = re.search(r"^description: (.*)$", text, re.M).group(1)
+    desc = re.search(r"^description: (?:>-\n  )?(.*)$", text, re.M).group(1)
     desc = re.sub(r" ?บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้", "", desc)
     desc = re.sub(r" ?Use only when the user types this command\.?", "", desc).strip()
     assert len(desc) <= 200, (name, len(desc))
-    text = re.sub(r"^description: .*$", "description: " + desc.replace("\\", "\\\\"), text, count=1, flags=re.M)
+    text = re.sub(r"^description: (?:>-\n  )?.*$", lambda _: "description: >-\n  " + desc.strip(chr(34)), text, count=1, flags=re.M)
     text = text.replace("\n## เลือกโหมด", NOTE + "\n## เลือกโหมด", 1)
     with zipfile.ZipFile(f"{out}/{name}.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for root, dirs, files in os.walk(src):

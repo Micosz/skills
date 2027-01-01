@@ -1,7 +1,7 @@
 ---
 name: wa-code
 description: >-
-  เขียนโค้ดและแก้บั๊ก: เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use when the user types `/wa-code` or `wa-code`.
+  เขียนโค้ดและแก้บั๊ก: เขียนโค้ดตาม issue หรือ spec จนเป็น PR แก้บั๊ก และรีวิวแผนหรือโค้ดตั้งแต่ต้นจนจบ บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use when the user types `/wa-code` or `wa-code`.
 ---
 
 ## ภาษา
@@ -10,7 +10,9 @@ description: >-
 - ชื่อในโค้ด ชื่อไฟล์ ชื่อ branch คำสั่ง และศัพท์เทคนิคใช้ภาษาอังกฤษตามปกติ
 - ตอนคิดหรือทำงานภายในใช้ภาษาอะไรก็ได้
 
-## กฎ Git และ PR
+## รีวิวและส่งงาน
+- ถ้าขอรีวิวอย่างเดียวให้ใช้ `review-end-to-end-my` อ่านอย่างเดียว กฎสร้าง branch และ PR ใช้เฉพาะงานที่ลงมือแก้
+- ทุกโหมดที่ส่ง PR ให้ใช้ [ขั้นตอนรีวิว](modes/review-end-to-end-my/MODE.md) ในจุด code-review เดิม หรือก่อนส่ง PR หากไม่มีจุดนั้น ตรวจครั้งเดียวต่อ diff และทวนเฉพาะส่วนที่แก้เพิ่ม
 - 1 issue ต่อ 1 branch และ 1 PR ใส่ `Closes #เลข issue` ในคำอธิบาย PR ถ้าได้มาหลาย issue ให้ทำทีละ PR ยกเว้นโหมด `spec-to-pr-parallel-matt` ที่รวมทั้ง spec เป็น PR เดียวและใส่ Closes ให้ครบทุก issue
 - แตก branch ก่อนแก้โค้ด ถ้าขั้นไหนบอกให้ commit ลง branch ปัจจุบัน หมายถึง branch นี้ ห้าม commit ลง branch หลัก
 - commit ย่อยๆ ทีละขั้นที่ใช้ได้ ห้าม force push
@@ -29,5 +31,6 @@ description: >-
 | `issues-to-pr-matt` | Matt Pocock | เขียนโค้ดตาม issue หรือ spec แบบเขียนเทสต์ก่อน (TDD) แล้วรีวิวโค้ด แล้วเขียนคำอธิบาย PR (pull request = คำขอรวมโค้ดเข้า branch หลัก) |
 | `issues-to-pr-secure-check-matt` | Matt Pocock | เขียนโค้ดตาม issue → ตรวจช่องโหว่ความปลอดภัย (security review) → เขียน PR |
 | `issues-to-pr-with-setup-guide-matt` | Matt Pocock | เขียนโค้ดตาม issue → ทำสคริปต์ถามตอบ (wizard) พาเราทำขั้นตอนที่คนต้องทำเอง เช่นใส่ API key → เขียน PR |
+| `review-end-to-end-my` | ของเรา | รีวิวแผน spec, PR, diff หรือโค้ดแบบ Scrutinize ตรวจความจำเป็นและไล่พฤติกรรมจริงพร้อมหลักฐาน |
 | `spec-to-pr-parallel-matt` | Matt Pocock | ทำทั้ง spec ทีเดียว โดยแบ่งงานให้ AI ผู้ช่วยหลายตัว (subagent) ทำพร้อมกันบน branch เดียว แล้วเขียน PR |
 | `ts-tests-to-shoehorn-matt` | Matt Pocock | เฉพาะ TypeScript: เปลี่ยนไฟล์เทสต์ที่ใช้ `as` บังคับชนิดข้อมูล (type assertion) ไปใช้ไลบรารี shoehorn ซึ่งปลอดภัยกว่า |

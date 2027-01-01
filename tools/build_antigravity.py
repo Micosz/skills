@@ -41,12 +41,29 @@ def rewrite_mp_skill_calls(text):
     )
     return text.replace("${CLAUDE_SKILL_DIR}", ".")
 
-for root, _, files in os.walk(f"{DEST}/skills"):
+for root, _, files in os.walk(DEST):
+    if root.startswith(f"{DEST}/vendors/mattpocock"):
+        for name in files:
+            if name.endswith(".md"):
+                path = os.path.join(root, name)
+                with open(path) as source:
+                    content = source.read()
+                if not content.strip():
+                    raise ValueError(f"Empty vendor file: {path}")
+                rewritten = rewrite_mp_skill_calls(content)
+                if rewritten != content:
+                    with open(path, "w") as target:
+                        target.write(rewritten)
     if "/steps/" in root:
         for f in files:
             if f.endswith(".md"):
                 fp = os.path.join(root, f)
-                open(fp, "w").write(rewrite_mp_skill_calls(open(fp).read()))
+                with open(fp) as source:
+                    content = source.read()
+                if not content.strip():
+                    raise ValueError(f"Empty source: {fp}")
+                with open(fp, "w") as target:
+                    target.write(rewrite_mp_skill_calls(content))
 
 def write_mode(skill, mode, desc, body):
     fp = f"{DEST}/skills/{skill}/modes/{mode}/MODE.md"
@@ -323,9 +340,9 @@ RT = {
     "wa-help": ("ช่วยเหลือ", "ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วจะแนะนำคำสั่งและโหมดที่ตรงให้"),
     "wa-interview": ("คุยอย่างเดียว", "ให้ AI ซักถามเราจนเรื่องชัด ไม่เขียน spec ไม่สร้าง issue ไม่แก้โค้ด"),
     "wa-plan": ("วางแผนครบสาย", "ซักถาม แล้วเขียน spec แตกเป็น issue, ค้นคว้าก่อนวางแผน, ทำต้นแบบลองไอเดีย, คัดแยก issue"),
-    "wa-arch": ("ออกแบบโครงสร้างระบบ", "เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) และหาจุดที่โครงสร้างโค้ดควรปรับ"),
+    "wa-arch": ("ออกแบบโครงสร้างระบบ", "เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) ปรับโครงสร้างโค้ด และวาดแผนภาพระบบทั่วไปหรือ AWS ด้วย draw.io"),
     "wa-ui": ("หน้าตาเว็บและภาพประกอบ", "ทำเว็บอลังการ 3D และ scroll animation (ค่าเริ่มต้น) หรือแบบเรียบ แก้ รื้อ ให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline)"),
-    "wa-code": ("เขียนโค้ดและแก้บั๊ก", "เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก"),
+    "wa-code": ("เขียนโค้ดและแก้บั๊ก", "เขียนโค้ดตาม issue หรือ spec จนเป็น PR แก้บั๊ก และรีวิวแผนหรือโค้ดตั้งแต่ต้นจนจบ"),
     "wa-optimize": ("ปรับโปรเจกต์", "ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว"),
     "wa-docs": ("เอกสาร", "รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน"),
     "wa-learn": ("เรียนรู้", "ให้ AI สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด"),
@@ -333,7 +350,7 @@ RT = {
 }
 EXTRA = {
     "wa-ui": "\n## ค่าเริ่มต้น\n- สร้างหน้าเว็บใหม่หรือเพิ่มลูกเล่นให้หน้าเดิม โดยผู้ใช้ไม่ได้บอกแนว ให้ใช้ `new-page-wow-my` เลย ไม่ต้องถาม\n- ใช้โหมด Hallmark เมื่อผู้ใช้ขอแบบเรียบ หรือขอรื้อหรือให้คะแนนหน้า และใช้โหมด Unslop เมื่อขอแก้หน้าที่ดูเหมือน AI ทำ\n- dashboard, ฟอร์ม หรือหน้าที่ใช้ทำงานทุกวัน ให้เสนอแบบเรียบก่อน เพราะ 3D จะเกะกะ\n- หนึ่งหน้าใช้แนวเดียว ห้ามใช้ `new-page-wow-my` ร่วมกับ Hallmark หรือ Unslop\n",
-    "wa-code": "\n## กฎ Git และ PR\n- 1 issue ต่อ 1 branch และ 1 PR ใส่ `Closes #เลข issue` ในคำอธิบาย PR ถ้าได้มาหลาย issue ให้ทำทีละ PR ยกเว้นโหมด `spec-to-pr-parallel-matt` ที่รวมทั้ง spec เป็น PR เดียวและใส่ Closes ให้ครบทุก issue\n- แตก branch ก่อนแก้โค้ด ถ้าขั้นไหนบอกให้ commit ลง branch ปัจจุบัน หมายถึง branch นี้ ห้าม commit ลง branch หลัก\n- commit ย่อยๆ ทีละขั้นที่ใช้ได้ ห้าม force push\n- เปิด PR แล้วหยุดรอให้ผู้ใช้ตรวจ ห้าม approve หรือ merge เอง เมื่อผู้ใช้สั่ง merge ให้ใช้ `gh pr merge --squash --delete-branch`\n",
+    "wa-code": "\n## รีวิวและส่งงาน\n- ถ้าขอรีวิวอย่างเดียวให้ใช้ `review-end-to-end-my` อ่านอย่างเดียว กฎสร้าง branch และ PR ใช้เฉพาะงานที่ลงมือแก้\n- ทุกโหมดที่ส่ง PR ให้ใช้ [ขั้นตอนรีวิว](modes/review-end-to-end-my/MODE.md) ในจุด code-review เดิม หรือก่อนส่ง PR หากไม่มีจุดนั้น ตรวจครั้งเดียวต่อ diff และทวนเฉพาะส่วนที่แก้เพิ่ม\n- 1 issue ต่อ 1 branch และ 1 PR ใส่ `Closes #เลข issue` ในคำอธิบาย PR ถ้าได้มาหลาย issue ให้ทำทีละ PR ยกเว้นโหมด `spec-to-pr-parallel-matt` ที่รวมทั้ง spec เป็น PR เดียวและใส่ Closes ให้ครบทุก issue\n- แตก branch ก่อนแก้โค้ด ถ้าขั้นไหนบอกให้ commit ลง branch ปัจจุบัน หมายถึง branch นี้ ห้าม commit ลง branch หลัก\n- commit ย่อยๆ ทีละขั้นที่ใช้ได้ ห้าม force push\n- เปิด PR แล้วหยุดรอให้ผู้ใช้ตรวจ ห้าม approve หรือ merge เอง เมื่อผู้ใช้สั่ง merge ให้ใช้ `gh pr merge --squash --delete-branch`\n",
     "wa-interview": "\n## กฎของคำสั่งนี้\n- แค่คุย ห้ามแก้โค้ด ห้ามเขียน spec ห้ามสร้าง issue (ยกเว้นโหมด `with-glossary-matt` ที่จดศัพท์ลง GLOSSARY.md และ ADR ได้ และโหมดแบบสอบถามที่สร้างไฟล์แบบสอบถามได้)\n- คุยจบแล้ว ให้สรุปสิ่งที่ตกลงกันได้ แล้วบอกว่าถ้าจะทำต่อ ใช้ `/wa-plan` ได้\n- ถ้าผู้ใช้ไม่ได้ระบุโหมด ใช้ `until-plan-clear-matt` เป็นค่าเริ่มต้น\n"
 }
 LANG = """## ภาษา
