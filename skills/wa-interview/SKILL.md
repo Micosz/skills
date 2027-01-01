@@ -1,6 +1,7 @@
 ---
 name: wa-interview
-description: คุยอย่างเดียว: ให้ Claude ซักถามเราจนเรื่องชัด ไม่เขียน spec ไม่สร้าง issue ไม่แก้โค้ด บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use only when the user types this command.
+description: >-
+  คุยอย่างเดียว: ให้ Claude ซักถามเราจนเรื่องชัด ไม่เขียน spec ไม่สร้าง issue ไม่แก้โค้ด บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use only when the user types this command.
 ---
 
 ## ภาษา

@@ -1,6 +1,6 @@
 # wa — Micosz's Skills Plugin for Gemini Antigravity
 
-ชุดคำสั่ง `wa-` (和) และกฎส่วนตัว (`rules/AGENTS.md`) ของ Micosz แปลงเป็น Native Global Plugin สำหรับ **Gemini Antigravity** รวมทั้ง 10 คำสั่ง 39 โหมด และรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline, Antigravity Setup) ไว้ในตัวเรียบร้อย ไม่ต้องพึ่งพา Claude Code CLI
+ชุดคำสั่ง `wa-` (和) และกฎส่วนตัว (`rules/AGENTS.md`) ของ Micosz แปลงเป็น Native Global Plugin สำหรับ **Gemini Antigravity** รวมทั้ง 10 คำสั่ง 41 โหมด และรวม upstream dependencies (Matt Pocock, Google EGM, Hallmark, Unslop, Hairline, Antigravity Setup) ไว้ในตัวเรียบร้อย ไม่ต้องพึ่งพา Claude Code CLI
 
 ## ติดตั้ง
 รัน `./install-antigravity.sh` จาก root ของ repo นี้ ระบบจะคัดลอกปลั๊กอินไปไว้ที่ `~/.gemini/config/plugins/wa/` (Global ใช้ได้กับทุกโปรเจกต์)
@@ -17,9 +17,9 @@
 | `/wa-help` (หรือ `wa-help`) | **ช่วยเหลือ:** ไม่รู้จะใช้คำสั่งไหน เล่างานที่จะทำ แล้วจะแนะนำคำสั่งและโหมดที่ตรงให้ |
 | `/wa-interview` (หรือ `wa-interview`) | **คุยอย่างเดียว:** ให้ AI ซักถามเราจนเรื่องชัด ไม่เขียน spec ไม่สร้าง issue ไม่แก้โค้ด |
 | `/wa-plan` (หรือ `wa-plan`) | **วางแผนครบสาย:** ซักถาม แล้วเขียน spec แตกเป็น issue, ค้นคว้าก่อนวางแผน, ทำต้นแบบลองไอเดีย, คัดแยก issue |
-| `/wa-arch` (หรือ `wa-arch`) | **ออกแบบโครงสร้างระบบ:** เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) และหาจุดที่โครงสร้างโค้ดควรปรับ |
+| `/wa-arch` (หรือ `wa-arch`) | **ออกแบบโครงสร้างระบบ:** เขียนเอกสารออกแบบระบบแล้วให้ AI ตัวใหม่รีวิว (EGM) ปรับโครงสร้างโค้ด และวาดแผนภาพระบบทั่วไปหรือ AWS ด้วย draw.io |
 | `/wa-ui` (หรือ `wa-ui`) | **หน้าตาเว็บและภาพประกอบ:** ทำเว็บอลังการ 3D และ scroll animation (ค่าเริ่มต้น) หรือแบบเรียบ แก้ รื้อ ให้คะแนนหน้าเว็บ (Hallmark, Unslop) และวาดภาพลายเส้นที่ขยับตามเมาส์ (Hairline) |
-| `/wa-code` (หรือ `wa-code`) | **เขียนโค้ดและแก้บั๊ก:** เขียนโค้ดตาม issue หรือ spec จนเป็น PR และแก้บั๊ก |
+| `/wa-code` (หรือ `wa-code`) | **เขียนโค้ดและแก้บั๊ก:** เขียนโค้ดตาม issue หรือ spec จนเป็น PR แก้บั๊ก และรีวิวแผนหรือโค้ดตั้งแต่ต้นจนจบ |
 | `/wa-optimize` (หรือ `wa-optimize`) | **ปรับโปรเจกต์:** ทำให้เร็วและเบาลง ลบโค้ดที่ไม่ใช้ ตรวจความปลอดภัยเฉพาะโฟลเดอร์ที่เสี่ยง และจัดโฟลเดอร์ วิเคราะห์ก่อนแล้วถามครั้งเดียว |
 | `/wa-docs` (หรือ `wa-docs`) | **เอกสาร:** รายงาน Word ภาษาไทย, README ทุกโฟลเดอร์, ตรวจเอกสารกับโค้ดว่าตรงกัน, สรุปส่งต่องาน |
 | `/wa-learn` (หรือ `wa-learn`) | **เรียนรู้:** ให้ AI สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด |
@@ -96,6 +96,7 @@
 |---|---|---|
 | `auto-review-loop-egm` | Google EGM | EGM แบบอัตโนมัติ: รีวิวแล้วแก้วนซ้ำไปเรื่อยๆ จนเอกสารออกแบบผ่าน (ใช้ token เยอะ) |
 | `design-doc-egm` | Google EGM | ออกแบบระบบแบบ EGM ของ Google ครบทั้งสาย: ระดมไอเดีย → เขียนเอกสารออกแบบ (design doc) → ให้ AI ตัวใหม่ที่ไม่รู้บริบทรีวิว → แก้ตาม ถ้าเคยเริ่มไว้แล้วจะทำต่อจากขั้นที่ค้าง (EGM = Elephant-Goldfish Model ช้าง = ตัวที่รู้เรื่องเยอะ ปลาทอง = ตัวที่ไม่รู้อะไรเลย) |
+| `draw-architecture-my` | ของเรา | วาดหรือแก้แผนภาพระบบทั่วไป on-premise, hybrid และ AWS เป็นไฟล์ draw.io ที่แก้ต่อได้ |
 | `improve-code-structure-matt` | Matt Pocock | สแกนโค้ดหาจุดที่โครงสร้างควรปรับให้ดีขึ้น ทำรายงานเป็นหน้าเว็บ แล้วแตกจุดที่เราเลือกเป็น issue (งานย่อยบน GitHub) |
 | `quick-check-egm` | Google EGM | EGM แบบย่อ 5 ขั้น สำหรับงานเล็ก เช่นแก้ spec นิดหน่อย refactor (จัดโค้ดใหม่โดยไม่เปลี่ยนการทำงาน) หรือแก้บั๊ก |
 
@@ -121,6 +122,7 @@
 | `issues-to-pr-matt` | Matt Pocock | เขียนโค้ดตาม issue หรือ spec แบบเขียนเทสต์ก่อน (TDD) แล้วรีวิวโค้ด แล้วเขียนคำอธิบาย PR (pull request = คำขอรวมโค้ดเข้า branch หลัก) |
 | `issues-to-pr-secure-check-matt` | Matt Pocock | เขียนโค้ดตาม issue → ตรวจช่องโหว่ความปลอดภัย (security review) → เขียน PR |
 | `issues-to-pr-with-setup-guide-matt` | Matt Pocock | เขียนโค้ดตาม issue → ทำสคริปต์ถามตอบ (wizard) พาเราทำขั้นตอนที่คนต้องทำเอง เช่นใส่ API key → เขียน PR |
+| `review-end-to-end-my` | ของเรา | รีวิวแผน spec, PR, diff หรือโค้ดแบบ Scrutinize ตรวจความจำเป็นและไล่พฤติกรรมจริงพร้อมหลักฐาน |
 | `spec-to-pr-parallel-matt` | Matt Pocock | ทำทั้ง spec ทีเดียว โดยแบ่งงานให้ AI ผู้ช่วยหลายตัว (subagent) ทำพร้อมกันบน branch เดียว แล้วเขียน PR |
 | `ts-tests-to-shoehorn-matt` | Matt Pocock | เฉพาะ TypeScript: เปลี่ยนไฟล์เทสต์ที่ใช้ `as` บังคับชนิดข้อมูล (type assertion) ไปใช้ไลบรารี shoehorn ซึ่งปลอดภัยกว่า |
 

@@ -1,6 +1,7 @@
 ---
 name: wa-learn
-description: เรียนรู้: ให้ Claude สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use only when the user types this command.
+description: >-
+  เรียนรู้: ให้ Claude สอนเรื่องที่อยากรู้ หรือสร้างแบบฝึกหัด บอกสิ่งที่จะทำต่อท้ายคำสั่งได้เลย จะเลือกโหมดที่ตรงให้ Use only when the user types this command.
 ---
 
 ## ภาษา
